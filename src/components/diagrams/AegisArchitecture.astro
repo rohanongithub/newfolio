@@ -1,0 +1,207 @@
+---
+// AEGIS: inputs, independent safety capabilities, one structured event stream, and what reads it.
+// Same drawing conventions as the other diagrams: inline SVG on a 300-unit canvas, theme tokens only,
+// draws itself once on scroll-in, static without JS or with reduced motion.
+---
+
+<figure class="not-prose my-8" data-diagram>
+  <svg
+    viewBox="0 0 300 352"
+    class="block h-auto w-full max-w-[520px]"
+    role="img"
+    aria-labelledby="ag-diagram-title ag-diagram-desc"
+  >
+    <title id="ag-diagram-title">AEGIS architecture</title>
+    <desc id="ag-diagram-desc">
+      Existing workplace cameras and environmental sensors feed a set of independent safety
+      capabilities: fire and smoke, spills, PPE compliance, falls, and heat stress through WBGT.
+      Each capability turns its inputs into a structured safety event. Storage and reporting read
+      those events, and an alerting layer, drawn dashed, is the next consumer.
+    </desc>
+
+    <!-- Inputs -->
+    <g class="ag-fade" style="--d:0ms;--t:200ms">
+      <rect class="ag-node" x="14" y="8" width="132" height="32" rx="16"></rect>
+      <text class="ag-title" x="80" y="28.5" text-anchor="middle">Existing cameras</text>
+      <rect class="ag-node" x="154" y="8" width="132" height="32" rx="16"></rect>
+      <text class="ag-title" x="220" y="28.5" text-anchor="middle">Sensors</text>
+    </g>
+    <path class="ag-flow ag-draw" pathLength="1" d="M80 40 V89" style="--d:150ms;--t:160ms"></path>
+    <path class="ag-tip ag-fade" d="M74.75 79.5 H85.25 L80 90 Z" style="--d:300ms;--t:100ms"></path>
+    <path class="ag-flow ag-draw" pathLength="1" d="M270 40 V48 H292 V176 H289" style="--d:150ms;--t:220ms"></path>
+    <path class="ag-tip ag-fade" d="M289 170.75 V181.25 L278.5 176 Z" style="--d:380ms;--t:100ms"></path>
+
+    <!-- Independent capabilities -->
+    <g class="ag-fade" style="--d:250ms;--t:250ms">
+      <rect class="ag-boundary" x="2" y="58" width="296" height="146" rx="12"></rect>
+      <text class="ag-label" x="14" y="173">Independent</text>
+      <text class="ag-label" x="14" y="187">capabilities</text>
+    </g>
+    <g class="ag-fade" style="--d:380ms;--t:180ms">
+      <rect class="ag-node" x="14" y="90" width="132" height="28" rx="8"></rect>
+      <text class="ag-title" x="80" y="108.5" text-anchor="middle">Fire and smoke</text>
+      <rect class="ag-node" x="154" y="90" width="132" height="28" rx="8"></rect>
+      <text class="ag-title" x="220" y="108.5" text-anchor="middle">Spills</text>
+      <rect class="ag-node" x="14" y="126" width="132" height="28" rx="8"></rect>
+      <text class="ag-title" x="80" y="144.5" text-anchor="middle">PPE compliance</text>
+      <rect class="ag-node" x="154" y="126" width="132" height="28" rx="8"></rect>
+      <text class="ag-title" x="220" y="144.5" text-anchor="middle">Falls</text>
+      <rect class="ag-node" x="154" y="162" width="124" height="28" rx="8"></rect>
+      <text class="ag-title" x="216" y="180.5" text-anchor="middle">Heat stress (WBGT)</text>
+    </g>
+
+    <!-- One event format -->
+    <path class="ag-flow ag-draw" pathLength="1" d="M150 204 V227" style="--d:600ms;--t:120ms"></path>
+    <path class="ag-tip ag-fade" d="M144.75 217.5 H155.25 L150 228 Z" style="--d:700ms;--t:100ms"></path>
+    <g class="ag-fade" style="--d:720ms;--t:180ms">
+      <rect class="ag-key" x="50" y="228" width="200" height="44" rx="8"></rect>
+      <text class="ag-key-title" x="150" y="248" text-anchor="middle">Structured safety events</text>
+      <text class="ag-key-sub" x="150" y="263" text-anchor="middle">one format for every check</text>
+    </g>
+
+    <!-- Consumers -->
+    <path class="ag-flow ag-draw" pathLength="1" d="M150 272 V288 H80 V303" style="--d:880ms;--t:160ms"></path>
+    <path class="ag-tip ag-fade" d="M74.75 293.5 H85.25 L80 304 Z" style="--d:1020ms;--t:100ms"></path>
+    <path class="ag-dotted ag-fade" d="M150 288 H220 V304" style="--d:960ms;--t:150ms"></path>
+    <g class="ag-fade" style="--d:1040ms;--t:180ms">
+      <rect class="ag-node" x="14" y="304" width="132" height="44" rx="8"></rect>
+      <text class="ag-title" x="80" y="322" text-anchor="middle">Storage</text>
+      <text class="ag-sub" x="80" y="338" text-anchor="middle">and reporting</text>
+    </g>
+    <g class="ag-fade" style="--d:1100ms;--t:180ms">
+      <rect class="ag-node ag-planned" x="154" y="304" width="132" height="44" rx="8"></rect>
+      <text class="ag-title" x="220" y="322" text-anchor="middle">Alerts</text>
+      <text class="ag-sub" x="220" y="338" text-anchor="middle">next</text>
+    </g>
+  </svg>
+  <figcaption class="mt-3 max-w-[68ch] text-xs text-muted-foreground">
+    Each capability runs on its own and emits the same kind of event, so a new check plugs in
+    without touching the rest. The dashed box is the alerting layer that comes next.
+  </figcaption>
+</figure>
+
+<style>
+  .ag-boundary {
+    fill: none;
+    stroke: hsl(var(--input));
+    stroke-width: 1.25;
+    stroke-dasharray: 5 4;
+  }
+  .ag-node {
+    fill: hsl(var(--background));
+    stroke: hsl(var(--doodle-ink));
+    stroke-width: 1.6;
+  }
+  .ag-planned {
+    stroke-dasharray: 5 4;
+  }
+  .ag-key {
+    fill: hsl(var(--doodle-butter) / 0.55);
+    stroke: hsl(var(--doodle-ink));
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ag-title {
+    font-size: 12px;
+    font-weight: 600;
+    fill: hsl(var(--foreground));
+  }
+  .ag-sub,
+  .ag-label {
+    font-size: 12px;
+    fill: hsl(var(--muted-foreground));
+  }
+  .ag-key-title {
+    font-size: 12px;
+    font-weight: 600;
+    fill: hsl(var(--foreground));
+  }
+  .ag-key-sub {
+    font-size: 12px;
+    fill: hsl(var(--foreground));
+  }
+  .ag-flow {
+    fill: none;
+    stroke: hsl(var(--doodle-ink));
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ag-dotted {
+    fill: none;
+    stroke: hsl(var(--muted-foreground));
+    stroke-width: 1.5;
+    stroke-dasharray: 2 4;
+    stroke-linecap: round;
+  }
+  .ag-tip {
+    fill: hsl(var(--doodle-ink));
+  }
+  .ag-tip-muted {
+    fill: hsl(var(--muted-foreground));
+  }
+
+  /* Static by default. The script arms a hidden start state only when the figure is below the
+     fold and motion is allowed, then plays it once when it scrolls into view. */
+  [data-draw='armed'] .ag-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  [data-draw='armed'] .ag-fade {
+    opacity: 0;
+  }
+  [data-draw='play'] .ag-draw {
+    stroke-dasharray: 1;
+    animation: ag-draw var(--t) var(--ease-out-expo) var(--d) both;
+  }
+  [data-draw='play'] .ag-fade {
+    animation: ag-fade var(--t) var(--ease-out-expo) var(--d) both;
+  }
+  @keyframes ag-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes ag-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  function initDiagram() {
+    const figure = document.querySelector<HTMLElement>('[data-diagram]')
+    if (!figure || figure.dataset.draw) return
+
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    if (reduceMotion || !('IntersectionObserver' in window)) return
+
+    // Already on screen at load: leave it fully drawn instead of flashing and replaying.
+    const rect = figure.getBoundingClientRect()
+    if (rect.top < window.innerHeight * 0.7 && rect.bottom > 0) return
+
+    figure.dataset.draw = 'armed'
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          figure.dataset.draw = 'play'
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(figure)
+  }
+
+  document.addEventListener('astro:page-load', initDiagram)
+</script>

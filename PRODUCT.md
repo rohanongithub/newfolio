@@ -18,7 +18,7 @@ A personal portfolio for Rohan, SWE at TechCrafter (BTech CSE, JSSATE, Bengaluru
 
 ## Positioning
 
-The site is a working developer's own site, not a template. It carries real projects, art, and a live signal of activity (GitHub contributions). Which of these signals survive is a design decision, not a product commitment.
+The site is a working developer's own site, not a template. It carries real projects, art, and work history from the resume. Which of these signals survive is a design decision, not a product commitment.
 
 ## Operating Context
 
@@ -29,24 +29,23 @@ The site is a working developer's own site, not a template. It carries real proj
 ## Capabilities and Constraints
 
 - Stack: Astro 5 (static output), React 18 islands, Tailwind 3, shadcn/ui (Radix). Stays as is.
-- Routes that exist and must keep working: `/`, `/about` (labelled "works" in the nav), `/easel`, `/projects/[id]`, `/404`, `/robots.txt`.
+- Routes that exist and must keep working: `/`, `/about` (the About page with experience, since the `inspo` redesign), `/easel`, `/projects/[id]`, `/404`, `/robots.txt`.
 - Build is `astro check && astro build`; it must pass.
-- The GitHub contribution tile needs `ACCESS_TOKEN` in `.env` at build time.
-- Decided by the owner: the production domain is `https://rohandev.online` (a GoDaddy domain, DNS pointed at Vercel; the `rohandev.vercel.app` Vercel subdomain still works and redirects), and the Google Drive link is the canonical resume. The projects section is going to be replaced by the owner later; treat it as placeholder content and do not edit it.
+- Decided by the owner: the production domain is `https://rohandev.online` (a GoDaddy domain, DNS pointed at Vercel; the `rohandev.vercel.app` Vercel subdomain still works and redirects), and the Google Drive link is the canonical resume. Project covers are Unsplash stand-ins (the owner asked for free internet images); captions and one-line system notes were added at the owner's request to hint at an interest in system design.
 
 ## Brand Commitments
 
 - Name: Rohan; site title `rohandev`.
-- Handles: GitHub `rohanongithub`, Twitter `rohxnp`.
+- Handles: GitHub `rohanongithub`, LinkedIn `rohxnp` (https://www.linkedin.com/in/rohxnp/).
 - Status line to preserve: "Open to projects". Current role: SWE at TechCrafter.
 - The old look (black bento, pixel fonts, dark-only) was replaced at the owner's request and is not binding.
 
 ## Evidence on Hand
 
 - No blog: it was removed entirely (routes, tags, authors, RSS) at the owner's request. Rohan's Procreate drawings live on the Easel (`/easel`), a dark walkthrough gallery. The ten current pieces are the owner's real drawings.
-- Two projects so far: AEGIS (`src/content/projects/aegis.md`, industrial safety platform, solo, 2026, in progress) and AuthScale (`src/content/projects/authscale.mdx`, AWS authentication platform, solo, 2026, completed). Neither cover image has been supplied yet, so both show a two-letter placeholder tile. Project rows on Home and Works are tiles that open a dedicated page at `/projects/[id]` with the full write-up; there are no external project links (the owner does not share them).
+- Four projects (AEGIS, AuthScale, XchangeCenter, StoxArena). Earlier note: AEGIS (`src/content/projects/aegis.md`, industrial safety platform, solo, 2026, in progress) and AuthScale (`src/content/projects/authscale.mdx`, AWS authentication platform, solo, 2026, completed). Neither cover image has been supplied yet, so both show a two-letter placeholder tile. Project rows on Home and Works are tiles that open a dedicated page at `/projects/[id]` with the full write-up; there are no external project links (the owner does not share them).
 - Branded share images (`public/static/twitter-card.png`, `1200x630.png`) and an avatar (`public/avatar.svg`).
-- Absent, so must not be fabricated: testimonials, customer or employer names, metrics, awards, analytics, and any project claims not in the content files.
+- Employers from the resume: TechCrafter (SWE, intern) and SuprMentr Technologies (intern). Absent, so must not be fabricated: testimonials, other employer names, metrics, awards, analytics, and any project claims not in the content files.
 
 ## Product Principles
 

@@ -1,5 +1,5 @@
 ---
-import Wall from '@/components/easel/Wall.astro'
+import Polaroids from '@/components/easel/Polaroids.astro'
 import Layout from '@/layouts/Layout.astro'
 import { getArt } from '@/lib/art'
 
@@ -9,11 +9,11 @@ const art = await getArt()
 <Layout
   bare
   title="Easel"
-  description="Procreate drawings by Rohan, hung in a small gallery you can walk through."
+  description="Procreate paintings by Rohan."
 >
   {
     art.length > 0 ? (
-      <Wall art={art} />
+      <Polaroids art={art} />
     ) : (
       <p class="px-4 py-24 text-center text-muted-foreground">
         Drawings are coming soon.

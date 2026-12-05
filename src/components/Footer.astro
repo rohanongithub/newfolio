@@ -1,26 +1,383 @@
 ---
-import Container from '@/components/Container.astro'
-import { PROFILE, SOCIAL_LINKS } from '@/consts'
-import SocialIcons from './SocialIcons.astro'
+import Wordmark from '@/components/Wordmark.astro'
+import { MAILTO, PROFILE, SOCIAL_LINKS } from '@/consts'
+
+// Tags around the closing line, placed like Belle's (offsets are % of the heading box).
+// They can be picked up and thrown.
+const TAGS = [
+  { label: 'Backend', desk: 'left:-19%;top:-13%;--r:-8deg', phone: 'left:0%;top:-30%;--r:-8deg' },
+  { label: 'System design', desk: 'right:-27%;top:-17%;--r:6deg', phone: 'right:0%;top:-26%;--r:6deg' },
+  { label: 'AWS', desk: 'left:-15%;top:50%;--r:7deg', phone: 'left:2%;top:104%;--r:7deg' },
+  { label: 'Digital art', desk: 'right:-18%;top:59%;--r:-5deg', phone: 'right:2%;top:108%;--r:-5deg' },
+  { label: 'AI', desk: 'left:41%;top:101%;--r:-3deg', phone: 'left:42%;top:128%;--r:-3deg' },
+]
+const github = SOCIAL_LINKS.find((l) => l.label === 'GitHub')!.href
+const linkedin = SOCIAL_LINKS.find((l) => l.label === 'LinkedIn')!.href
+const COLUMNS = [
+  {
+    title: 'Connect',
+    links: [
+      { label: 'Send a Message', href: MAILTO },
+      { label: 'GitHub', href: github },
+      { label: 'LinkedIn', href: linkedin },
+    ],
+  },
+  {
+    title: 'About',
+    links: [
+      { label: 'About', href: '/about' },
+      { label: 'Resume', href: PROFILE.resume },
+    ],
+  },
+  { title: 'Fun', links: [{ label: 'Easel', href: '/easel' }] },
+]
+const year = new Date().getFullYear()
+const external = (href: string) => href.startsWith('http')
 ---
 
-<footer data-crab-perch class="mt-16 border-t bg-card pb-[env(safe-area-inset-bottom)]">
-  <Container>
-    <div
-      class="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between"
-    >
-      <div class="flex flex-col gap-1">
-        <p class="text-sm font-semibold">
-          {PROFILE.name}
-          <span class="font-normal text-muted-foreground">
-            · {PROFILE.role} · {PROFILE.location}
+<footer class="site-foot on-espresso relative bg-espresso text-espresso-foreground">
+  <span class="foot-arc" aria-hidden="true"></span>
+
+  <div class="foot-main relative">
+    <div class="tag-field" data-tag-field>
+      <h2 class="serif foot-title">Let's build something<br />that holds up.</h2>
+      <ul class="sr-only">
+        {TAGS.map((t) => <li>{t.label}</li>)}
+      </ul>
+      {
+        TAGS.map((t) => (
+          <span class="tag" style={t.desk} data-phone-style={t.phone} data-tag aria-hidden="true">
+            {t.label}
           </span>
-        </p>
-        <p class="meta">
-          &copy; <time>{new Date().getFullYear()}</time>
-        </p>
-      </div>
-      <SocialIcons links={SOCIAL_LINKS} />
+        ))
+      }
     </div>
-  </Container>
+
+    <div class="foot-copy">
+      <p>Nothing great is ever built alone, so why not make the next big thing together?</p>
+      <p>
+        Feel free to reach out to me personally via
+        <a class="foot-link" href={MAILTO}>sending a message</a> to say hello.
+      </p>
+    </div>
+  </div>
+
+  <div class="foot-bottom">
+    <div class="foot-brand">
+      <a href="/" class="block w-fit" aria-label="rohan, home">
+        <Wordmark variant="cream" class="foot-mark" />
+      </a>
+      <p class="foot-legal">&copy; {year} Rohan. All Rights Reserved.</p>
+    </div>
+    <nav class="foot-cols" aria-label="Footer">
+      {
+        COLUMNS.map((c) => (
+          <div>
+            <h3 class="foot-col-title">{c.title}</h3>
+            <ul class="foot-col-list">
+              {c.links.map((l) => (
+                <li>
+                  <a class="foot-col-link" href={l.href} {...(external(l.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
 </footer>
+
+<style>
+  .site-foot {
+    margin-top: clamp(7rem, 12vw, 12rem);
+    overflow-x: clip;
+  }
+  .foot-arc {
+    position: absolute;
+    left: -15%;
+    right: -15%;
+    top: clamp(-5rem, -7vw, -2.25rem);
+    height: clamp(5rem, 16vw, 13rem);
+    border-radius: 50%;
+    background: hsl(var(--espresso));
+    pointer-events: none;
+  }
+
+  /* Closing line with its tags, then a narrow centred paragraph */
+  .foot-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(4.5rem, 9vw, 8rem) 1.25rem clamp(5rem, 9vw, 8.5rem);
+    text-align: center;
+  }
+  .tag-field {
+    position: relative;
+    width: fit-content;
+  }
+  .foot-title {
+    font-size: clamp(2.5rem, 5.2vw, 5rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .foot-copy {
+    margin-top: clamp(3rem, 4.5vw, 4.5rem);
+    max-width: 28.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25em;
+    font-size: clamp(1.02rem, 1.39vw, 1.25rem);
+    line-height: 1.3;
+    color: hsl(var(--espresso-foreground));
+  }
+  .foot-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--espresso-foreground) / 0.55);
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--dur-base);
+  }
+  @media (hover: hover) {
+    .foot-link:hover {
+      text-decoration-color: hsl(var(--espresso-foreground));
+    }
+  }
+
+  /* Bottom row: a full-width hairline, wordmark left, three short columns right */
+  .foot-bottom {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 2.5rem 4rem;
+    padding: clamp(1.75rem, 2.2vw, 2.25rem) 7.5vw max(2.75rem, env(safe-area-inset-bottom));
+    border-top: 1px solid hsl(var(--espresso-foreground) / 0.14);
+  }
+  .foot-brand :global(.foot-mark) {
+    height: clamp(2.1rem, 2.6vw, 2.75rem);
+  }
+  .foot-legal {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+    color: hsl(var(--espresso-foreground));
+  }
+  .foot-cols {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 0 clamp(2.5rem, 4.7vw, 5rem);
+    margin-right: 2.6vw;
+  }
+  .foot-col-title {
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: hsl(var(--espresso-foreground));
+  }
+  .foot-col-list {
+    margin-top: 0.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .foot-col-link {
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    color: hsl(var(--espresso-mute));
+    text-decoration: none;
+    transition: color var(--dur-base);
+  }
+  @media (hover: hover) {
+    .foot-col-link:hover {
+      color: hsl(var(--espresso-foreground));
+    }
+  }
+  @media (max-width: 767px) {
+    .foot-bottom {
+      grid-template-columns: 1fr;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    .foot-cols {
+      margin-right: 0;
+      gap: 0 2.5rem;
+    }
+  }
+  /* Phones, like Belle's: no tags, a big closing line, then everything centred. */
+  @media (max-width: 639px) {
+    .tag {
+      display: none !important;
+    }
+    .foot-main {
+      padding-top: 3.5rem;
+      padding-bottom: 6rem;
+    }
+    .foot-title {
+      font-size: clamp(2.3rem, 11vw, 3rem);
+      line-height: 1.08;
+    }
+    .foot-copy {
+      margin-top: 3.75rem;
+      font-size: 1.12rem;
+      line-height: 1.4;
+    }
+    .foot-bottom {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 3rem;
+      padding: 0 1.75rem max(3rem, env(safe-area-inset-bottom));
+      border-top: 0;
+      text-align: center;
+    }
+    .foot-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .foot-brand :global(.foot-mark) {
+      height: 3.6rem;
+    }
+    .foot-legal {
+      margin-top: 1rem;
+      font-size: 0.95rem;
+    }
+    .foot-cols {
+      width: 100%;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      gap: 0 1rem;
+      text-align: left;
+    }
+    .foot-col-title,
+    .foot-col-link {
+      font-size: 1.05rem;
+    }
+  }
+
+  .tag {
+    position: absolute;
+    display: inline-block;
+    padding: 0.45em 1em;
+    border: 1.5px solid hsl(var(--espresso-foreground) / 0.8);
+    border-radius: 999px;
+    font-size: clamp(0.85rem, 1.39vw, 1.25rem);
+    line-height: 1;
+    white-space: nowrap;
+    color: hsl(var(--espresso-foreground));
+    background: hsl(var(--espresso));
+    transform: translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--r, 0deg)) scale(var(--s, 1));
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+  }
+  .tag[data-held] {
+    cursor: grabbing;
+    --s: 1.08;
+    border-color: hsl(var(--espresso-foreground));
+    z-index: 2;
+  }
+</style>
+
+<script>
+  // Footer tags: pick one up, fling it, and it springs home with a little overshoot.
+  type State = { x: number; y: number; vx: number; vy: number; raf: number }
+
+  function placeForViewport(field: HTMLElement) {
+    const phone = window.matchMedia('(max-width: 639px)').matches
+    field.querySelectorAll<HTMLElement>('[data-tag]').forEach((tag) => {
+      if (tag.dataset.deskStyle === undefined) tag.dataset.deskStyle = tag.getAttribute('style') ?? ''
+      tag.setAttribute('style', phone ? (tag.dataset.phoneStyle ?? '') : tag.dataset.deskStyle)
+    })
+  }
+
+  function initTags() {
+    const field = document.querySelector<HTMLElement>('[data-tag-field]')
+    if (!field || field.dataset.bound) return
+    field.dataset.bound = 'true'
+    placeForViewport(field)
+    window.matchMedia('(max-width: 639px)').addEventListener('change', () => placeForViewport(field))
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    field.querySelectorAll<HTMLElement>('[data-tag]').forEach((tag) => {
+      const s: State = { x: 0, y: 0, vx: 0, vy: 0, raf: 0 }
+      const put = () => {
+        tag.style.setProperty('--tx', `${s.x.toFixed(1)}px`)
+        tag.style.setProperty('--ty', `${s.y.toFixed(1)}px`)
+      }
+      const home = () => {
+        cancelAnimationFrame(s.raf)
+        if (reduce) {
+          s.x = s.y = 0
+          put()
+          return
+        }
+        let prev = performance.now()
+        const step = (now: number) => {
+          const dt = Math.min((now - prev) / 1000, 1 / 30)
+          prev = now
+          // Stiffness 140 with a damping ratio near 0.35: it swings past home once or twice.
+          const k = 140
+          const c = 2 * 0.35 * Math.sqrt(k)
+          s.vx += (-k * s.x - c * s.vx) * dt
+          s.vy += (-k * s.y - c * s.vy) * dt
+          s.x += s.vx * dt
+          s.y += s.vy * dt
+          put()
+          if (Math.abs(s.x) + Math.abs(s.y) + Math.abs(s.vx) + Math.abs(s.vy) < 0.4) {
+            s.x = s.y = s.vx = s.vy = 0
+            put()
+            return
+          }
+          s.raf = requestAnimationFrame(step)
+        }
+        s.raf = requestAnimationFrame(step)
+      }
+
+      let startX = 0
+      let startY = 0
+      let lastX = 0
+      let lastY = 0
+      let lastT = 0
+      tag.addEventListener('pointerdown', (event) => {
+        cancelAnimationFrame(s.raf)
+        tag.setPointerCapture(event.pointerId)
+        tag.setAttribute('data-held', '')
+        startX = event.clientX - s.x
+        startY = event.clientY - s.y
+        lastX = event.clientX
+        lastY = event.clientY
+        lastT = performance.now()
+      })
+      tag.addEventListener('pointermove', (event) => {
+        if (!tag.hasPointerCapture(event.pointerId)) return
+        const now = performance.now()
+        const dt = Math.max((now - lastT) / 1000, 1 / 120)
+        s.vx = (event.clientX - lastX) / dt
+        s.vy = (event.clientY - lastY) / dt
+        lastX = event.clientX
+        lastY = event.clientY
+        lastT = now
+        s.x = event.clientX - startX
+        s.y = event.clientY - startY
+        put()
+      })
+      const drop = (event: PointerEvent) => {
+        if (!tag.hasPointerCapture(event.pointerId)) return
+        tag.releasePointerCapture(event.pointerId)
+        tag.removeAttribute('data-held')
+        // Keep a fraction of the throw so it swings past home.
+        s.vx *= 0.25
+        s.vy *= 0.25
+        home()
+      }
+      tag.addEventListener('pointerup', drop)
+      tag.addEventListener('pointercancel', drop)
+    })
+  }
+
+  document.addEventListener('astro:page-load', initTags)
+</script>

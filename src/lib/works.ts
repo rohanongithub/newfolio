@@ -9,6 +9,9 @@ export type Work = {
   role?: string
   year?: number
   status?: string
+  caption?: string
+  shape?: string
+  credit?: string
 }
 
 /** Projects in display order (`order` in each project's frontmatter). */
@@ -25,5 +28,8 @@ export async function getWorks(): Promise<Work[]> {
     role: entry.data.role,
     year: entry.data.year,
     status: entry.data.status,
+    caption: entry.data.caption,
+    shape: entry.data.shape,
+    credit: entry.data.credit,
   }))
 }

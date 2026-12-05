@@ -10,7 +10,8 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['Hanken Grotesk', ...defaultTheme.fontFamily.sans],
-        display: ['Instrument Sans', ...defaultTheme.fontFamily.sans],
+        display: ['Gambetta', ...defaultTheme.fontFamily.serif],
+        serif: ['Gambetta', ...defaultTheme.fontFamily.serif],
         mono: ['JetBrains Mono', ...defaultTheme.fontFamily.mono],
       },
       typography: {
@@ -76,9 +77,18 @@ const config: Config = {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
-        band: {
-          DEFAULT: 'hsl(var(--band))',
-          mute: 'hsl(var(--band-mute))',
+        band: 'hsl(var(--band))',
+        espresso: {
+          DEFAULT: 'hsl(var(--espresso))',
+          foreground: 'hsl(var(--espresso-foreground))',
+          mute: 'hsl(var(--espresso-mute))',
+        },
+        doodle: {
+          ink: 'hsl(var(--doodle-ink))',
+          sky: 'hsl(var(--doodle-sky))',
+          leaf: 'hsl(var(--doodle-leaf))',
+          tomato: 'hsl(var(--doodle-tomato))',
+          butter: 'hsl(var(--doodle-butter))',
         },
       },
     },

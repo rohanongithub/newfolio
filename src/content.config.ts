@@ -29,7 +29,25 @@ const projects = defineCollection({
       role: z.string().optional(),
       year: z.number().optional(),
       status: z.string().optional(),
+      /** One plain sentence under the card image, in the owner's voice. */
+      caption: z.string().optional(),
+      /** The shape of the system in a few words, shown small on the card. */
+      shape: z.string().optional(),
+      /** Where the cover photo came from (shown on the project page). */
+      credit: z.string().optional(),
     }),
+})
+
+// Jobs and schooling for About. The body holds the expanded notes.
+const experience = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
+  schema: z.object({
+    org: z.string(),
+    role: z.string(),
+    when: z.string(),
+    kind: z.enum(['work', 'education']),
+    order: z.number(),
+  }),
 })
 
 const art = defineCollection({
@@ -47,4 +65,4 @@ const art = defineCollection({
     }),
 })
 
-export const collections = { authors, projects, art }
+export const collections = { authors, projects, art, experience }

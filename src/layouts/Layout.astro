@@ -1,8 +1,9 @@
 ---
 import Footer from '@/components/Footer.astro'
 import Head from '@/components/Head.astro'
-import BackToTop from '@/components/BackToTop.astro'
+import Cursor from '@/components/Cursor.astro'
 import Header from '@/components/Header.astro'
+import MiniFooter from '@/components/MiniFooter.astro'
 import { SITE } from '@/consts'
 
 type Props = {
@@ -11,7 +12,7 @@ type Props = {
   image?: string
   imageAlt?: string
   jsonLd?: Record<string, unknown>
-  /** The Easel ends on its last piece on desktop, so it drops the back-to-top button and shows the footer on phones only. */
+  /** The Easel ends quietly with a sign-off instead of the big footer (like Belle's Craft page). */
   bare?: boolean
 }
 
@@ -46,8 +47,34 @@ const { title, description, image, imageAlt, jsonLd, bare = false } = Astro.prop
       <main id="main" class="flex-grow">
         <slot />
       </main>
-      {bare ? <div class="easel-footer md:hidden"><Footer /></div> : <Footer />}
+      {bare ? <MiniFooter /> : <Footer />}
     </div>
-    {!bare && <BackToTop />}
+    <Cursor />
+    <script>
+      // Scroll reveal for [data-rise] blocks. Content stays visible without JS or with reduced motion.
+      function initRise() {
+        const root = document.documentElement
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const items = document.querySelectorAll<HTMLElement>('[data-rise]')
+        if (!items.length || !('IntersectionObserver' in window)) return
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return
+              entry.target.setAttribute('data-shown', '')
+              io.unobserve(entry.target)
+            })
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        )
+        // Anything already on screen shows at once; the rest waits for scroll.
+        items.forEach((el) => {
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.setAttribute('data-shown', '')
+          else io.observe(el)
+        })
+        root.setAttribute('data-reveal', '')
+      }
+      document.addEventListener('astro:page-load', initRise)
+    </script>
   </body>
 </html>

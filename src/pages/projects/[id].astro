@@ -1,8 +1,7 @@
 ---
-import PageBand from '@/components/PageBand.astro'
+import Container from '@/components/Container.astro'
 import TableOfContents from '@/components/TableOfContents.astro'
 import Layout from '@/layouts/Layout.astro'
-import { Icon } from 'astro-icon/components'
 import { Image } from 'astro:assets'
 import { type CollectionEntry, getCollection, render } from 'astro:content'
 import { existsSync } from 'node:fs'
@@ -11,26 +10,40 @@ import { join } from 'node:path'
 type Entry = CollectionEntry<'projects'>
 
 export async function getStaticPaths() {
-  const entries = (await getCollection('projects')).sort(
-    (a, b) => a.data.order - b.data.order,
-  )
+  const entries = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order)
+  // Wrap around so every page has another project to read next.
   return entries.map((entry, i) => ({
     params: { id: entry.id },
-    props: { entry, prev: entries[i - 1] ?? null, next: entries[i + 1] ?? null },
+    props: {
+      entry,
+      prev: entries[(i - 1 + entries.length) % entries.length],
+      next: entries[(i + 1) % entries.length],
+    },
   }))
 }
 
-type Props = { entry: Entry; prev: Entry | null; next: Entry | null }
+type Props = { entry: Entry; prev: Entry; next: Entry }
 
 const { entry, prev, next } = Astro.props
 const { Content, headings } = await render(entry)
-const { name, description, tags, image, role, year, status } = entry.data
-const facts = [role, year?.toString()].filter(Boolean).join(' · ')
+const { name, description, tags, image, role, year, status, caption, credit } = entry.data
+const facts = [role, year?.toString()].filter(Boolean).join(', ')
 
 // Per-project share card from `npm run og`; falls back to the site card when it has not been generated.
 const cardPath = `/static/og/${entry.id}.png`
 const hasCard = existsSync(join(process.cwd(), 'public', cardPath))
 const cardAlt = `${name}, a project by Rohan${facts ? `. ${facts}` : ''}${status ? `. ${status}` : ''}.`
+
+const meta = [
+  { label: 'Role', value: role },
+  { label: 'Status', value: status },
+  { label: 'Year', value: year?.toString() },
+  { label: 'Areas', value: tags.join(', ') },
+].filter((m) => m.value)
+
+const others = [prev, next].filter(
+  (e, i, a) => e.id !== entry.id && a.findIndex((x) => x.id === e.id) === i,
+)
 ---
 
 <Layout
@@ -39,93 +52,133 @@ const cardAlt = `${name}, a project by Rohan${facts ? `. ${facts}` : ''}${status
   image={hasCard ? cardPath : undefined}
   imageAlt={hasCard ? cardAlt : undefined}
 >
-  <div class="reading-progress" aria-hidden="true"></div>
-
-  <PageBand
-    title={name}
-    crumbs={[{ label: 'Works', href: '/about' }, { label: name }]}
-    description={description}
-  >
-    <div class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+  <Container>
+    <header class="pt-4 sm:pt-10">
+      <a href="/#work" class="ink-link inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
+        <svg viewBox="0 0 20 10" class="h-2.5 w-4 rotate-180" aria-hidden="true">
+          <path class="ink !stroke-current" d="M1.5 5.4C6 4.6 11.4 5.2 17.6 5M13.6 1.6L17.8 5L13.4 8.4" />
+        </svg>
+        All work
+      </a>
+      <h1 class="serif mt-5 text-[2.92rem] leading-[0.95] sm:text-[4.51rem] lg:text-[5.16rem]">{name}</h1>
       {
-        status && (
-          <span class="inline-flex items-center rounded bg-white/15 px-2 py-1 text-xs font-medium text-white">
-            {status}
-          </span>
+        caption && (
+          <p class="serif mt-3 max-w-[30ch] text-[1.38rem] leading-tight text-muted-foreground sm:text-[1.72rem]">
+            {caption}
+          </p>
         )
       }
-      {facts && <span class="meta !text-band-mute">{facts}</span>}
-      <ul class="flex flex-wrap gap-1.5">
+      <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t pt-6 sm:grid-cols-[auto_auto_auto_1fr] sm:gap-x-12">
         {
-          tags.map((tag) => (
-            <li class="inline-flex items-center rounded bg-white/15 px-2 py-1 text-xs font-medium text-white">
-              {tag}
+          meta.map((m) => (
+            <div class:list={[m.label === 'Areas' && 'col-span-2 sm:col-span-1']}>
+              <dt class="text-xs text-muted-foreground">{m.label}</dt>
+              <dd class="mt-1 text-[0.95rem]">{m.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    {
+      image && (
+        <figure class="mt-10 sm:mt-14">
+          <div class="cover">
+            <Image
+              src={image}
+              alt=""
+              widths={[640, 1000, 1400, 2000]}
+              sizes="(min-width: 1200px) 1104px, 94vw"
+              loading="eager"
+              class="cover-img"
+            />
+            <span class="cover-grade" aria-hidden="true" />
+          </div>
+          {credit && <figcaption class="mt-2 text-right text-xs text-muted-foreground">{credit}</figcaption>}
+        </figure>
+      )
+    }
+  </Container>
+
+  <section
+    class="mt-12 grid grid-cols-[minmax(0px,1fr)_min(42rem,100%)_minmax(0px,1fr)] gap-y-6 *:px-4 sm:mt-16"
+  >
+    {headings.length > 0 && <TableOfContents headings={headings} />}
+
+    <article class="prose prose-base col-start-2 max-w-none max-sm:leading-[1.7] max-sm:prose-p:my-4 max-sm:prose-li:my-0.5 sm:prose-lg">
+      <Content />
+    </article>
+  </section>
+
+  <Container>
+    <nav aria-label="More projects" class="mt-24">
+      <h2 class="serif text-[1.72rem] leading-tight sm:text-[2.06rem]">Keep reading</h2>
+      <ul class="mt-6 grid gap-8 sm:grid-cols-2 sm:gap-6">
+        {
+          others.map((o) => (
+            <li>
+              <a href={`/projects/${o.id}`} class="next-card group block no-underline" data-cursor="View project">
+                <div class="next-photo">
+                  {o.data.image && (
+                    <Image
+                      src={o.data.image}
+                      alt=""
+                      widths={[480, 800]}
+                      sizes="(min-width: 640px) 46vw, 92vw"
+                      class="size-full object-cover"
+                    />
+                  )}
+                </div>
+                <p class="serif mt-3 text-[1.16rem] leading-tight">{o.data.caption ?? o.data.name}</p>
+                <p class="text-sm text-muted-foreground">{o.data.name}</p>
+              </a>
             </li>
           ))
         }
       </ul>
-    </div>
-  </PageBand>
-
-  <section
-    class="mt-8 grid grid-cols-[minmax(0px,1fr)_min(40rem,100%)_minmax(0px,1fr)] gap-y-6 *:px-4 sm:mt-10"
-  >
-    {
-      image && (
-        <Image
-          src={image}
-          alt={`${name} cover`}
-          width={1200}
-          height={630}
-          class="col-span-full mx-auto w-full max-w-[1000px] rounded-lg object-cover"
-        />
-      )
-    }
-
-    {headings.length > 0 && <TableOfContents headings={headings} />}
-
-    <article class="prose prose-base col-start-2 max-w-none max-sm:leading-[1.65] max-sm:prose-p:my-4 max-sm:prose-li:my-0.5 sm:prose-lg">
-      <Content />
-    </article>
-
-    <nav
-      aria-label="More projects"
-      class="col-start-2 flex flex-col gap-4 border-t pt-6 sm:flex-row"
-    >
-      <a
-        href={prev ? `/projects/${prev.id}` : '/about'}
-        class="btn btn-outline group h-auto w-full justify-start gap-3 py-3 no-underline sm:w-1/2"
-      >
-        <Icon
-          name="lucide:arrow-left"
-          class="size-4 flex-shrink-0 transition-transform duration-200 group-hover:-translate-x-1"
-        />
-        <span class="flex min-w-0 flex-col items-start text-left">
-          <span class="meta">{prev ? 'Previous project' : 'Back to'}</span>
-          <span class="w-full truncate text-sm font-semibold"
-            >{prev ? prev.data.name : 'All works'}</span
-          >
-        </span>
-      </a>
-      {
-        next && (
-          <a
-            href={`/projects/${next.id}`}
-            class="btn btn-outline group h-auto w-full justify-end gap-3 py-3 no-underline sm:w-1/2"
-          >
-            <span class="flex min-w-0 flex-col items-end text-right">
-              <span class="meta">Next project</span>
-              <span class="w-full truncate text-sm font-semibold">
-                {next.data.name}
-              </span>
-            </span>
-            <Icon
-              name="lucide:arrow-right"
-              class="size-4 flex-shrink-0 transition-transform duration-200 group-hover:translate-x-1"
-            />
-          </a>
-        )
-      }
     </nav>
-  </section>
+  </Container>
 </Layout>
+
+<style>
+  .cover {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    aspect-ratio: 16 / 9;
+    background: hsl(var(--secondary));
+  }
+  @media (max-width: 639px) {
+    .cover {
+      aspect-ratio: 4 / 3.4;
+      border-radius: 6px;
+    }
+  }
+  .cover :global(.cover-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cover-grade {
+    position: absolute;
+    inset: 0;
+    background: hsl(32 70% 52% / 0.14);
+    mix-blend-mode: multiply;
+  }
+  .next-photo {
+    overflow: hidden;
+    border-radius: 6px;
+    aspect-ratio: 16 / 10;
+    background: hsl(var(--secondary));
+  }
+  .next-photo :global(img) {
+    transition: transform 900ms var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .next-card:hover .next-photo :global(img) {
+      transform: scale(1.05);
+    }
+  }
+</style>

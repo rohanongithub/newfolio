@@ -1,0 +1,104 @@
+---
+import type { Work } from '@/lib/works'
+import { Image } from 'astro:assets'
+
+interface Props {
+  work: Work
+  /** Wide or tall frame, so two columns stagger like Belle's masonry. */
+  shape?: 'wide' | 'tall'
+  /** Above the fold: load eagerly. */
+  eager?: boolean
+  class?: string
+}
+const { work, shape = 'wide', eager = false, class: className } = Astro.props
+const when = work.year ?? work.status
+const meta = [work.role, when].filter(Boolean).join(' ')
+---
+
+<a
+  href={`/projects/${work.id}`}
+  class:list={['work-card block no-underline', className]}
+  data-cursor="View project"
+>
+  <div class:list={['wc-photo', shape === 'tall' ? 'wc-tall' : 'wc-wide']}>
+    {
+      work.image ? (
+        <Image
+          src={work.image}
+          alt=""
+          widths={[480, 800, 1200, 1600]}
+          sizes="(min-width: 640px) 45vw, 90vw"
+          loading={eager ? 'eager' : 'lazy'}
+          class="wc-img"
+        />
+      ) : (
+        <div class="wc-img bg-secondary" />
+      )
+    }
+  </div>
+  <div class="wc-text">
+    <h3 class="serif wc-caption">{work.caption ?? work.name}</h3>
+    <p class="wc-meta">{work.name}{meta && <> &middot; {meta}</>}</p>
+  </div>
+</a>
+
+<style>
+  .wc-photo {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    background: hsl(var(--secondary));
+  }
+  .wc-wide {
+    aspect-ratio: 878 / 448;
+  }
+  .wc-tall {
+    aspect-ratio: 878 / 660;
+  }
+  .wc-photo :global(.wc-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1100ms var(--ease-out-expo);
+  }
+  .wc-text {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: clamp(0.9rem, 1.6vw, 1.6rem);
+  }
+  .wc-caption {
+    max-width: 22em;
+    font-size: clamp(1.15rem, 1.35vw, 1.6rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .wc-meta {
+    flex-shrink: 0;
+    font-size: clamp(0.85rem, 1.1vw, 1.25rem);
+    color: hsl(var(--muted-foreground));
+    letter-spacing: 0.01em;
+  }
+  @media (max-width: 639px) {
+    .wc-text {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.35rem;
+    }
+    .wc-caption {
+      font-size: 1.15rem;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .work-card:hover :global(.wc-img) {
+      transform: scale(1.04);
+    }
+  }
+  .work-card:focus-visible {
+    outline-offset: 6px;
+  }
+</style>

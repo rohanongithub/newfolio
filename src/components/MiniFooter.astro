@@ -1,0 +1,77 @@
+---
+// The Easel's quiet ending, like Belle's Craft page: a handwritten sign-off and one small row.
+import Wordmark from '@/components/Wordmark.astro'
+import { MAILTO, SOCIAL_LINKS } from '@/consts'
+import { Icon } from 'astro-icon/components'
+
+const github = SOCIAL_LINKS.find((l) => l.label === 'GitHub')!.href
+const linkedin = SOCIAL_LINKS.find((l) => l.label === 'LinkedIn')!.href
+---
+
+<footer class="mini-foot">
+  <p class="sign" aria-label="Signed, rohan">
+    <span aria-hidden="true">-</span>
+    <Wordmark class="sign-mark" />
+  </p>
+  <div class="mini-row">
+    <div class="flex items-center gap-6">
+      <a href="/about" class="mini-link">
+        <Icon name="lucide:user-round" class="size-3.5" aria-hidden="true" />
+        About Rohan
+      </a>
+      <a href={MAILTO} class="mini-link">
+        <Icon name="lucide:mail" class="size-3.5" aria-hidden="true" />
+        Contact Me
+      </a>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href={github} target="_blank" rel="noopener" class="mini-link" aria-label="GitHub">
+        <Icon name="simple-icons:github" class="size-4" />
+      </a>
+      <a href={linkedin} target="_blank" rel="noopener" class="mini-link" aria-label="LinkedIn">
+        <Icon name="simple-icons:linkedin" class="size-3.5" />
+      </a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .mini-foot {
+    width: min(92vw, 46rem);
+    margin: clamp(6rem, 12vw, 10rem) auto 0;
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+  }
+  .sign {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 2.4rem;
+    line-height: 1;
+  }
+  .sign :global(.sign-mark) {
+    height: clamp(2.4rem, 3.4vw, 3.2rem);
+    opacity: 0.55;
+  }
+  .mini-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: clamp(4rem, 7vw, 6rem);
+  }
+  .mini-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: hsl(var(--muted-foreground));
+    text-decoration: none;
+    transition: color var(--dur-base);
+  }
+  @media (hover: hover) {
+    .mini-link:hover {
+      color: hsl(var(--foreground));
+    }
+  }
+</style>

@@ -3,27 +3,28 @@
   <head>
     <meta charset="utf-8" />
     <style>
-      @font-face { font-family: 'Instrument Sans'; src: url('{{fonts}}/Instrument-Sans-Variable.woff2') format('woff2'); font-weight: 400 700; }
+      @font-face { font-family: 'Gambetta'; src: url('{{fonts}}/Gambetta-Regular.woff2') format('woff2'); font-weight: 400; }
       @font-face { font-family: 'Hanken Grotesk'; src: url('{{fonts}}/Hanken-Grotesk-Variable.woff2') format('woff2'); font-weight: 100 900; }
-      @font-face { font-family: 'JetBrains Mono'; src: url('{{fonts}}/JetBrains-Mono-Variable.woff2') format('woff2'); font-weight: 100 800; }
       * { box-sizing: border-box; margin: 0; }
       html, body { width: 1200px; height: 630px; overflow: hidden; }
-      body { background: hsl(232 91% 55%); color: #fff; font-family: 'Hanken Grotesk', sans-serif; position: relative; }
-      .brand { position: absolute; left: 80px; top: 64px; display: flex; align-items: center; gap: 18px; font: 700 34px 'Instrument Sans', sans-serif; letter-spacing: -0.01em; }
-      .tile { width: 56px; height: 56px; border-radius: 12px; background: #fff; color: hsl(232 91% 55%); display: grid; place-items: center; font: 800 40px/1 'Instrument Sans', sans-serif; }
-      .kind { position: absolute; right: 80px; top: 78px; font: 500 26px 'JetBrains Mono', monospace; color: hsl(232 100% 92%); }
-      .name { position: absolute; left: 80px; right: 80px; top: 190px; font: 800 {{nameSize}}px/0.95 'Instrument Sans', sans-serif; letter-spacing: -0.025em; }
-      .facts { position: absolute; left: 80px; top: 372px; font: 500 34px 'JetBrains Mono', monospace; color: hsl(232 100% 92%); display: flex; align-items: center; gap: 18px; }
-      .status { background: hsl(44 100% 82%); color: hsl(36 100% 16%); font: 700 26px 'Hanken Grotesk', sans-serif; padding: 6px 18px; border-radius: 8px; }
-      .tags { position: absolute; left: 80px; right: 80px; bottom: 64px; display: flex; flex-wrap: wrap; gap: 14px; }
-      .tag { background: rgba(255, 255, 255, 0.15); font: 500 28px 'Hanken Grotesk', sans-serif; padding: 8px 20px; border-radius: 8px; }
+      body { background: #f9f4eb; color: #1d1610; font-family: 'Hanken Grotesk', sans-serif; position: relative; }
+      .mark { position: absolute; left: 80px; top: 64px; height: 58px; }
+      .d { position: absolute; }
+      .name { position: absolute; left: 80px; right: 360px; top: 196px; font: 400 {{nameSize}}px/1 'Gambetta', serif; letter-spacing: -0.025em; }
+      .caption { position: absolute; left: 80px; right: 360px; top: {{captionTop}}px; font: 400 40px/1.18 'Gambetta', serif; color: #6f675e; letter-spacing: -0.015em; }
+      .facts { position: absolute; left: 80px; bottom: 70px; font: 500 26px 'Hanken Grotesk', sans-serif; color: #6f675e; }
+      .facts b { color: #1d1610; font-weight: 600; }
     </style>
   </head>
   <body>
-    <div class="brand"><div class="tile">R</div>rohandev</div>
-    <div class="kind">project</div>
+    <img class="mark" src="{{assets}}/wordmark.png" alt="" />
+    <img class="d" src="{{assets}}/star.png" style="right: 150px; top: 70px; width: 92px; transform: rotate(8deg)" alt="" />
+    <img class="d" src="{{assets}}/loops.png" style="right: 70px; top: 220px; width: 230px" alt="" />
+    <img class="d" src="{{assets}}/cloud.png" style="right: 230px; top: 300px; width: 98px; transform: rotate(-6deg)" alt="" />
+    <img class="d" src="{{assets}}/heart.png" style="right: 92px; top: 380px; width: 90px; transform: rotate(8deg)" alt="" />
+    <img class="d" src="{{assets}}/sparkle.png" style="right: 300px; top: 120px; width: 48px" alt="" />
     <div class="name">{{name}}</div>
-    <div class="facts">{{facts}}{{status}}</div>
-    <div class="tags">{{tags}}</div>
+    <div class="caption">{{caption}}</div>
+    <div class="facts">{{facts}}</div>
   </body>
 </html>

@@ -8,7 +8,7 @@
 <figure class="not-prose my-8" data-diagram>
   <svg
     viewBox="0 0 300 512"
-    class="block h-auto w-full max-w-[380px]"
+    class="block h-auto w-full max-w-[520px]"
     role="img"
     aria-labelledby="authscale-diagram-title authscale-diagram-desc"
   >
@@ -57,19 +57,19 @@
     <path class="as-tip as-fade" d="M236.75 193.5 H247.25 L242 204 Z" style="--d:710ms;--t:100ms"></path>
 
     <g class="as-fade" style="--d:600ms;--t:180ms">
-      <rect class="as-key" x="108" y="204" width="84" height="72" rx="8"></rect>
-      <text class="as-key-title" x="150" y="232" text-anchor="middle">EC2</text>
-      <text class="as-key-sub" x="150" y="249" text-anchor="middle">Node.js</text>
+      <rect class="as-node" x="108" y="204" width="84" height="72" rx="8"></rect>
+      <text class="as-title" x="150" y="232" text-anchor="middle">EC2</text>
+      <text class="as-sub" x="150" y="249" text-anchor="middle">Node.js</text>
     </g>
     <g class="as-fade" style="--d:690ms;--t:180ms">
-      <rect class="as-key" x="16" y="204" width="84" height="72" rx="8"></rect>
-      <text class="as-key-title" x="58" y="232" text-anchor="middle">EC2</text>
-      <text class="as-key-sub" x="58" y="249" text-anchor="middle">Node.js</text>
+      <rect class="as-node" x="16" y="204" width="84" height="72" rx="8"></rect>
+      <text class="as-title" x="58" y="232" text-anchor="middle">EC2</text>
+      <text class="as-sub" x="58" y="249" text-anchor="middle">Node.js</text>
     </g>
     <g class="as-fade" style="--d:690ms;--t:180ms">
-      <rect class="as-key" x="200" y="204" width="84" height="72" rx="8"></rect>
-      <text class="as-key-title" x="242" y="232" text-anchor="middle">EC2</text>
-      <text class="as-key-sub" x="242" y="249" text-anchor="middle">Node.js</text>
+      <rect class="as-node" x="200" y="204" width="84" height="72" rx="8"></rect>
+      <text class="as-title" x="242" y="232" text-anchor="middle">EC2</text>
+      <text class="as-sub" x="242" y="249" text-anchor="middle">Node.js</text>
     </g>
 
     <!-- Instances to the data stores -->
@@ -102,7 +102,7 @@
     </g>
   </svg>
   <figcaption class="mt-3 max-w-[68ch] text-xs text-muted-foreground">
-    The request path is drawn in the accent colour and monitoring is dotted. The
+    The request path is drawn in solid ink and monitoring is dotted. The
     dashed outlines are the VPC and the Auto Scaling Group.
   </figcaption>
 </figure>
@@ -116,13 +116,15 @@
   }
   .as-node {
     fill: hsl(var(--background));
-    stroke: hsl(var(--input));
-    stroke-width: 1.5;
+    stroke: hsl(var(--doodle-ink));
+    stroke-width: 1.6;
   }
   .as-key {
-    fill: hsl(var(--accent));
-    stroke: hsl(var(--primary));
-    stroke-width: 1.5;
+    fill: hsl(var(--doodle-butter) / 0.55);
+    stroke: hsl(var(--doodle-ink));
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .as-title {
     font-size: 12px;
@@ -137,16 +139,18 @@
   .as-key-title {
     font-size: 12px;
     font-weight: 600;
-    fill: hsl(var(--accent-foreground));
+    fill: hsl(var(--foreground));
   }
   .as-key-sub {
     font-size: 12px;
-    fill: hsl(var(--accent-foreground));
+    fill: hsl(var(--foreground));
   }
   .as-flow {
     fill: none;
-    stroke: hsl(var(--primary));
-    stroke-width: 1.5;
+    stroke: hsl(var(--doodle-ink));
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .as-monitor {
     fill: none;
@@ -156,7 +160,7 @@
     stroke-linecap: round;
   }
   .as-tip {
-    fill: hsl(var(--primary));
+    fill: hsl(var(--doodle-ink));
   }
   .as-tip-muted {
     fill: hsl(var(--muted-foreground));

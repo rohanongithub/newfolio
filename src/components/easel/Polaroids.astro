@@ -1,0 +1,191 @@
+---
+// The Easel as Belle's "Craft" page: white polaroid cards in two staggered columns,
+// each slightly tilted, title and medium under the picture. A card opens the full-screen viewer.
+import Lightbox from '@/components/easel/Lightbox.astro'
+import type { Piece } from '@/lib/art'
+import { getImage, Image } from 'astro:assets'
+
+interface Props {
+  art: Piece[]
+}
+const { art } = Astro.props
+
+const pieces = await Promise.all(
+  art.map(async (piece) => {
+    const large = await getImage({ src: piece.image, width: Math.min(piece.image.width, 2400), format: 'webp' })
+    const full = await getImage({ src: piece.image, width: Math.min(piece.image.width, 4800), format: 'webp' })
+    return { ...piece, large: large.src, full: full.src }
+  }),
+)
+
+// Deal the pieces into two columns, always onto the shorter one, so the columns stay even.
+const cols: { piece: (typeof pieces)[number]; i: number }[][] = [[], []]
+const heights = [0, 0.18]
+pieces.forEach((piece, i) => {
+  const c = heights[0] <= heights[1] ? 0 : 1
+  cols[c].push({ piece, i })
+  heights[c] += piece.image.height / piece.image.width + 0.28
+})
+const TILTS = [-2.2, 1.6, -1.2, 2.4, -1.8, 1.1, -2.6, 1.9]
+const meta = (p: Piece) => [p.medium, p.year].filter(Boolean).join(', ')
+---
+
+<section class="craft" aria-label="Easel">
+  <h1 class="sr-only">Easel</h1>
+  <div class="craft-cols">
+    {
+      cols.map((col, c) => (
+        <ul class:list={['craft-col', c === 1 && 'craft-col-right']}>
+          {col.map(({ piece, i }) => (
+            <li class="polaroid-wrap" style={`--tilt:${TILTS[i % TILTS.length]}deg;--i:${i}`} data-polaroid>
+              <button
+                type="button"
+                class="polaroid"
+                data-open
+                data-index={i}
+                data-large={piece.large}
+                data-full={piece.full}
+                data-title={piece.title}
+                data-meta={meta(piece)}
+                data-alt={piece.alt}
+                data-cursor="View"
+                aria-label={`Open ${piece.title}`}
+              >
+                <span class="polaroid-img" style={`aspect-ratio:${piece.image.width}/${piece.image.height}`}>
+                  <Image
+                    src={piece.image}
+                    alt={piece.alt}
+                    widths={[400, 700, 1000]}
+                    sizes="(min-width: 768px) 340px, 44vw"
+                    loading={i < 4 ? 'eager' : 'lazy'}
+                    class="size-full object-cover"
+                  />
+                </span>
+                <span class="polaroid-title">{piece.title}</span>
+                <span class="polaroid-meta">{meta(piece)}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+  <Lightbox />
+</section>
+
+<style>
+  .craft {
+    padding: clamp(1.5rem, 3vw, 3rem) 0 0;
+  }
+  .craft-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1rem, 2.4vw, 2.25rem);
+    width: min(92vw, 46rem);
+    margin: 0 auto;
+  }
+  .craft-col {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3.2vw, 2.75rem);
+  }
+  .craft-col-right {
+    padding-top: clamp(0.5rem, 1vw, 1rem);
+  }
+  /* Phones: one column, in Easel order */
+  @media (max-width: 639px) {
+    .craft-cols {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+      width: min(80vw, 24rem);
+    }
+    .craft-col {
+      display: contents;
+    }
+    .polaroid-wrap {
+      order: var(--i);
+    }
+  }
+  .polaroid-wrap {
+    --sway: 0deg;
+    transform: rotate(calc(var(--tilt) + var(--sway)));
+    transition: transform 900ms var(--ease-out-expo);
+  }
+  .polaroid {
+    display: block;
+    width: 100%;
+    padding: clamp(0.6rem, 1.3vw, 1rem) clamp(0.6rem, 1.3vw, 1rem) clamp(0.9rem, 1.8vw, 1.4rem);
+    text-align: left;
+    background: #fffefc;
+    border-radius: 2px;
+    box-shadow:
+      0 1px 2px hsl(26 30% 20% / 0.08),
+      0 14px 34px -12px hsl(26 40% 18% / 0.22);
+    transition:
+      transform 500ms var(--ease-out-expo),
+      box-shadow 500ms var(--ease-out-expo);
+  }
+  .polaroid-img {
+    display: block;
+    overflow: hidden;
+    background: hsl(var(--secondary));
+  }
+  .polaroid-title {
+    display: block;
+    margin-top: 0.8rem;
+    font-size: clamp(0.78rem, 0.95vw, 0.95rem);
+    color: hsl(var(--foreground));
+  }
+  .polaroid-meta {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: clamp(0.7rem, 0.8vw, 0.82rem);
+    color: hsl(var(--muted-foreground));
+  }
+  @media (hover: hover) {
+    .polaroid:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow:
+        0 1px 2px hsl(26 30% 20% / 0.08),
+        0 22px 44px -14px hsl(26 40% 18% / 0.3);
+    }
+  }
+  .polaroid:active {
+    transform: scale(0.98);
+  }
+</style>
+
+<script>
+  // Cards sway a little as the page scrolls, and open the full-screen viewer on click.
+  async function initCraft() {
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-polaroid]')]
+    if (!cards.length || document.querySelector('.craft')?.hasAttribute('data-bound')) return
+    document.querySelector('.craft')?.setAttribute('data-bound', '')
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (!reduce) {
+      let raf = 0
+      const sway = () => {
+        raf = 0
+        const mid = window.innerHeight / 2
+        cards.forEach((card, i) => {
+          const r = card.getBoundingClientRect()
+          const t = (r.top + r.height / 2 - mid) / window.innerHeight
+          const dir = i % 2 ? -1 : 1
+          card.style.setProperty('--sway', `${(t * 2.2 * dir).toFixed(2)}deg`)
+        })
+      }
+      window.addEventListener('scroll', () => (raf ||= requestAnimationFrame(sway)), { passive: true })
+      sway()
+    }
+
+    const buttons = [...document.querySelectorAll<HTMLElement>('[data-open]')].sort(
+      (a, b) => Number(a.dataset.index) - Number(b.dataset.index),
+    )
+    const [{ gsap }, { createLightbox }] = await Promise.all([import('gsap'), import('@/lib/easel/lightbox')])
+    const lightbox = createLightbox({ gsap, buttons, onClose: () => {} })
+    buttons.forEach((b, i) => b.addEventListener('click', () => lightbox.open(i)))
+  }
+  document.addEventListener('astro:page-load', initCraft)
+</script>

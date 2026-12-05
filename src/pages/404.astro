@@ -1,56 +1,52 @@
 ---
 import Container from '@/components/Container.astro'
-import PageBand from '@/components/PageBand.astro'
-import { NAV_LINKS, SITE } from '@/consts'
+import plane from '@/assets/doodles/plane.png'
+import { Image } from 'astro:assets'
+import { SITE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
-import { Icon } from 'astro-icon/components'
 
-const blurbs: Record<string, string> = {
-  '/': 'Role, status, details and the latest work.',
-  '/about': 'Selected projects, each with its own write-up.',
-  '/easel': 'Procreate drawings, hung in a small gallery.',
-}
+const links = [
+  { href: '/', label: 'Home', blurb: 'Hello, and the work.' },
+  { href: '/about', label: 'About', blurb: 'Who I am and where I have worked.' },
+  { href: '/easel', label: 'Easel', blurb: 'Procreate paintings, hung in a small gallery.' },
+]
 ---
 
 <Layout title="Page not found" description={SITE.DESCRIPTION}>
-  <PageBand
-    title="Page not found"
-    crumbs={[{ label: '404' }]}
-    description="This record doesn't exist. The link may be old, or the page may have moved. Pick up from one of the pages below."
-  >
-    <span
-      class="mt-5 inline-flex items-center rounded bg-white/15 px-2 py-1 text-xs font-medium text-white"
-    >
-      Record not found
-    </span>
-  </PageBand>
-  <Container class="pt-8 sm:pt-10">
-    <section class="panel overflow-hidden" aria-labelledby="lost-title">
-      <header class="border-b px-4 py-4 sm:px-5">
-        <h2 id="lost-title" class="panel-title">Try one of these</h2>
-      </header>
-      <ul class="divide-y">
-        {
-          NAV_LINKS.map((link) => (
-            <li>
-              <a href={link.href} class="row-link group items-center no-underline">
-                <span class="min-w-0 flex-1">
-                  <span class="block font-display text-base font-semibold capitalize">
-                    {link.label}
-                  </span>
-                  <span class="block text-sm text-muted-foreground">
-                    {blurbs[link.href]}
-                  </span>
-                </span>
-                <Icon
-                  name="lucide:arrow-right"
-                  class="size-4 flex-shrink-0 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
-                />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+  <Container class="max-w-3xl">
+    <div class="relative pt-10 text-center sm:pt-20">
+      <span class="lost-doodle" aria-hidden="true"><Image src={plane} alt="" width={160} class="h-auto w-full" /></span>
+      <h1 class="serif text-[2.75rem] leading-none sm:text-[3.87rem]">This page wandered off.</h1>
+      <p class="mx-auto mt-4 max-w-md text-muted-foreground">
+        The link may be old, or the page may have moved. Pick up from one of these.
+      </p>
+    </div>
+    <ul class="mt-12 border-t">
+      {
+        links.map((l) => (
+          <li class="border-b">
+            <a href={l.href} class="lost-row group flex items-baseline justify-between gap-6 px-1 py-5 no-underline">
+              <span class="serif text-[1.55rem] leading-none">{l.label}</span>
+              <span class="text-right text-sm text-muted-foreground">{l.blurb}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </Container>
 </Layout>
+
+<style>
+  .lost-doodle {
+    display: block;
+    width: 4.5rem;
+    height: auto;
+    margin: 0 auto 1.5rem;
+    transform: rotate(-12deg);
+  }
+  @media (hover: hover) {
+    .lost-row:hover .serif {
+      color: hsl(var(--primary));
+    }
+  }
+</style>

@@ -2,11 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Gambetta by Indian Type Foundry (Fontshare, ITF Free Font License): the display serif */
 @font-face {
-  font-family: 'Instrument Sans';
-  src: url('/fonts/Instrument-Sans-Variable.woff2') format('woff2');
-  font-weight: 400 700;
+  font-family: 'Gambetta';
+  src: url('/fonts/Gambetta-Regular.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gambetta';
+  src: url('/fonts/Gambetta-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gambetta';
+  src: url('/fonts/Gambetta-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
 
@@ -28,112 +45,65 @@
 
 @layer base {
   :root {
-    /* Ground and ink */
-    --background: 222 43% 97%;
-    --foreground: 228 40% 9%;
-    --card: 0 0% 100%;
-    --card-foreground: 228 40% 9%;
+    /* Paper and espresso ink */
+    --background: 38 48% 95.5%;
+    --foreground: 26 28% 9%;
+    --card: 40 52% 98.5%;
+    --card-foreground: 26 28% 9%;
 
-    /* Cobalt owns the profile band; primary is the same hue as text/selected state */
+    /* Cobalt: the one accent (links, focus, selection). --band stays for the favicon tile and share art. */
     --band: 232 91% 55%;
-    --room-shade: 240 20% 5%;
-    --room: 40 16% 95%;
-    --room-ink: 240 12% 10%;
-    --room-mute: 240 6% 36%;
-    --room-line: 40 10% 84%;
-    --band-mute: 232 100% 92%;
     --primary: 232 91% 55%;
     --primary-foreground: 0 0% 100%;
 
-    /* The "current stage" chip lives on the band, so it never changes with theme */
-    --stage: 44 100% 82%;
-    --stage-foreground: 36 100% 16%;
+    /* The espresso field: footer, pills, the floating call to action */
+    --espresso: 24 36% 12%;
+    --espresso-foreground: 40 42% 94%;
+    --espresso-mute: 36 18% 70%;
+    --espresso-link: 230 100% 84%;
 
-    /* The roaming crab mascot (illustration, not a status signal). It walks over the band, paper and
-       dark ground alike, so the body, shade and rope hold contrast on all three. */
-    --crab: 15 70% 58%;
-    --crab-shade: 12 58% 38%;
-    --crab-ink: 228 40% 9%;
-    --crab-rope: 34 50% 74%;
+    /* Doodle fills: the few soft colours inside the ink drawings */
+    --doodle-ink: 26 28% 9%;
+    --doodle-sky: 208 72% 74%;
+    --doodle-leaf: 96 42% 60%;
+    --doodle-tomato: 9 80% 57%;
+    --doodle-butter: 44 96% 68%;
 
-    --panel-shadow:
-      0 1px 0 hsl(222 30% 80% / 0.35), 0 8px 24px -16px hsl(228 40% 20% / 0.18);
+    /* Easel room */
+    --room-shade: 24 30% 6%;
+    --room: 38 32% 95%;
+    --room-ink: 26 28% 10%;
+    --room-mute: 30 8% 38%;
+    --room-line: 34 18% 84%;
 
-    /* Motion: one curve and three durations shared by every authored effect */
-    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    /* Gentler start than out-expo, so a full-screen reveal reads as a spread, not a flash */
-    --ease-reveal: cubic-bezier(0.4, 0, 0.2, 1);
-    /* Overshoots past rest before settling, for the one place something should feel pulled and let go (the mobile nav panel and its rows) */
-    --ease-spring-out: cubic-bezier(0.3, 2.2, 0.6, 1);
-    --dur-fast: 150ms;
-    --dur-base: 250ms;
-    --dur-reveal: 650ms;
-
-    --secondary: 222 33% 92%;
-    --secondary-foreground: 228 40% 9%;
-    --muted: 222 33% 94%;
-    --muted-foreground: 226 22% 32%;
+    --secondary: 35 32% 90%;
+    --secondary-foreground: 26 28% 9%;
+    --muted: 36 36% 93%;
+    --muted-foreground: 30 7% 40%;
     --accent: 232 100% 96%;
     --accent-foreground: 232 80% 36%;
 
-    /* Advance / offer */
     --additive: 158 84% 26%;
     --additive-foreground: 0 0% 100%;
-
-    /* Screening chip */
-    --amber: 44 100% 82%;
-    --amber-foreground: 36 100% 16%;
 
     --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 222 26% 86%;
-    --input: 222 16% 58%;
+    --border: 33 22% 83%;
+    --input: 30 8% 56%;
     --ring: 232 91% 55%;
-  }
 
-  /* Dark: ink-navy ground tinted toward the cobalt hue, never pure black */
-  .dark {
-    --background: 228 32% 7%;
-    --foreground: 222 30% 94%;
-    --card: 228 28% 10.5%;
-    --card-foreground: 222 30% 94%;
+    --card-shadow: 0 1px 2px hsl(26 30% 20% / 0.06), 0 18px 40px -24px hsl(26 40% 18% / 0.28);
+    --scribble: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6' preserveAspectRatio='none'%3E%3Cpath d='M1.5 3.8C14 2 30 1.8 58.5 3.2' fill='none' stroke='%232440F5' stroke-opacity='.55' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    --scribble-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 9' preserveAspectRatio='none'%3E%3Cpath d='M2 6C30 3.2 70 2.4 118 4.4M8 7.6C40 5.6 76 5.4 104 6.4' fill='none' stroke='%232440F5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
 
-    --band: 232 76% 41%;
-    --room: 240 8% 6%;
-    --room-ink: 240 10% 92%;
-    --room-mute: 240 5% 64%;
-    --room-line: 240 6% 20%;
-    --band-mute: 232 100% 90%;
-    --primary: 231 100% 76%;
-    --primary-foreground: 228 40% 9%;
-
-    --secondary: 228 22% 17%;
-    --secondary-foreground: 222 30% 94%;
-    --muted: 228 22% 14%;
-    --muted-foreground: 224 16% 68%;
-    --accent: 230 34% 19%;
-    --accent-foreground: 230 100% 84%;
-
-    --additive: 158 72% 28%;
-    --additive-foreground: 0 0% 100%;
-
-    --amber: 38 55% 20%;
-    --amber-foreground: 44 100% 82%;
-
-    --destructive: 0 72% 55%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 228 20% 20%;
-    --input: 228 14% 45%;
-    --ring: 231 100% 76%;
-
-    --crab: 15 74% 62%;
-    --crab-shade: 12 60% 42%;
-    --crab-rope: 34 40% 66%;
-
-    --panel-shadow:
-      0 1px 0 hsl(0 0% 100% / 0.03), 0 10px 28px -18px hsl(0 0% 0% / 0.75);
+    /* Motion: one curve family and three durations shared by every authored effect */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-reveal: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-spring-out: cubic-bezier(0.3, 2.2, 0.6, 1);
+    --dur-fast: 150ms;
+    --dur-base: 250ms;
+    --dur-reveal: 650ms;
   }
 
   *,
@@ -143,15 +113,12 @@
   }
 
   html {
-    -webkit-tap-highlight-color: hsl(var(--primary) / 0.12);
-    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light only;
     @apply bg-background text-foreground;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
 
-    &.dark {
-      color-scheme: dark;
-    }
   }
 
   body {
@@ -164,34 +131,29 @@
     background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
   }
-  /* The band is the same cobalt as the selection colour, so selected text there uses white. */
-  .bg-band ::selection {
-    background: #fff;
-    color: hsl(var(--band));
+  .on-espresso ::selection {
+    background: hsl(var(--espresso-foreground));
+    color: hsl(var(--espresso));
   }
 
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-espresso :focus-visible {
+    outline-color: hsl(var(--espresso-foreground));
   }
 
-  /* The band is the same cobalt as the ring, so focus inside it is drawn in white. */
-  .bg-band :focus-visible {
-    outline-color: #fff;
-  }
-
-  /* Focus lands here after "Back to top"; the region itself needs no ring. */
   main:focus {
     outline: none;
   }
 
   a {
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
     text-decoration-thickness: 1px;
   }
 
-  /* Even line breaks: no lone last word in headings, fewer orphans in running text. */
   h1,
   h2,
   h3,
@@ -205,7 +167,6 @@
     text-wrap: pretty;
   }
 
-  /* No double-tap delay on controls. */
   a,
   button,
   summary,
@@ -213,36 +174,11 @@
     touch-action: manipulation;
   }
 
-  /* Hover is gated to real hover devices, so touch gets a pressed state instead. */
-  @media (hover: none) {
-    .row-link:active {
-      background: hsl(var(--accent));
-    }
-    .btn-outline:active {
-      background: hsl(var(--accent));
-      border-color: hsl(var(--primary));
-    }
-    .btn-primary:active {
-      background: hsl(var(--primary) / 0.82);
-    }
-    .btn-light:active {
-      background: hsl(var(--band-mute));
-    }
-    .btn-advance:active {
-      background: hsl(158 84% 22%);
-    }
-    .copy-btn:active {
-      background: hsl(var(--accent));
-    }
-  }
-
-  /* Tabular figures for dates, counts and other data */
   time,
   .tnum {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Themed scrollbars */
   * {
     scrollbar-color: hsl(var(--input)) transparent;
     scrollbar-width: thin;
@@ -278,117 +214,17 @@
 }
 
 @layer components {
-  /* Record vocabulary: the shared parts of the candidate-record UI */
-  .panel {
-    @apply rounded-lg border bg-card;
-    box-shadow: var(--panel-shadow);
+  /* Belle's side margins: about 5.4% of the window on each side */
+  .page-x {
+    padding-left: max(1.25rem, 5.4vw, env(safe-area-inset-left));
+    padding-right: max(1.25rem, 5.4vw, env(safe-area-inset-right));
   }
 
-  .panel-title {
-    @apply font-display text-lg font-semibold leading-tight tracking-tight;
-  }
-
-  .row-link {
-    @apply relative flex gap-4 px-4 py-4 transition-colors duration-200;
-  }
-  /* Rows sit in overflow-hidden panels, so the focus ring is drawn inside the row. */
-  .row-link:focus-visible {
-    outline-offset: -2px;
-  }
-  @media (hover: hover) {
-    .row-link:hover {
-      background: hsl(var(--accent));
-    }
-  }
-
-  /* Pulled open and let go: the panel's content travels past rest, catches,
-     and springs back, instead of arriving flat. The outer frame itself never
-     moves and clips its content (overflow: hidden), so the bounce's overshoot
-     stays inside the card and never uncovers whatever sits behind the header
-     (the cobalt band on the home page) at the seam above it. The
-     reduced-motion blanket above clamps every duration here to 0.01ms, so
-     this collapses to an instant snap rather than a visible bounce. */
-  @keyframes mobile-nav-fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-  @keyframes mobile-nav-in {
-    from {
-      transform: translateY(-32px);
-    }
-    to {
-      transform: translateY(0);
-    }
-  }
-  @keyframes mobile-nav-item-in {
-    from {
-      opacity: 0;
-      transform: translateY(-20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .mobile-nav-panel {
-    @apply absolute inset-x-0 top-full overflow-hidden border-b bg-card;
-    box-shadow: var(--panel-shadow);
-    animation: mobile-nav-fade var(--dur-fast) var(--ease-out-expo);
-  }
-  .mobile-nav-panel-inner {
-    animation: mobile-nav-in 520ms var(--ease-spring-out);
-  }
-  .mobile-nav-panel ul > li {
-    animation: mobile-nav-item-in 480ms var(--ease-spring-out) backwards;
-  }
-  .mobile-nav-panel ul > li:nth-child(1) {
-    animation-delay: 70ms;
-  }
-  .mobile-nav-panel ul > li:nth-child(2) {
-    animation-delay: 150ms;
-  }
-  .mobile-nav-panel ul > li:nth-child(3) {
-    animation-delay: 230ms;
-  }
-  .mobile-nav-panel ul > li:nth-child(4) {
-    animation-delay: 310ms;
-  }
-  .mobile-nav-panel ul > li:nth-child(5) {
-    animation-delay: 390ms;
-  }
-
-  /* Activity cells: the cursor trail sets --heat (0 to 1) from the Github script. */
-  [data-cell] {
-    position: relative;
-  }
-  [data-cell]::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: hsl(var(--primary));
-    opacity: calc(var(--heat, 0) * 0.85);
-    box-shadow: 0 0 calc(var(--heat, 0) * 10px) calc(var(--heat, 0) * 1px)
-      hsl(var(--primary) / calc(var(--heat, 0) * 0.55));
-  }
-
-  .chip {
-    @apply inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium leading-5;
-    background: hsl(var(--secondary));
-    color: hsl(var(--secondary-foreground));
-  }
-  .chip-amber {
-    background: hsl(var(--amber));
-    color: hsl(var(--amber-foreground));
-  }
-  .chip-cobalt {
-    background: hsl(var(--accent));
-    color: hsl(var(--accent-foreground));
+  /* Serif display voice */
+  .serif {
+    font-family: 'Gambetta', ui-serif, Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.025em;
   }
 
   .meta {
@@ -396,88 +232,149 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* Buttons of the record */
+  /* Dashed hairline card */
+  .sheet {
+    @apply rounded-md border border-dashed bg-card;
+    border-color: hsl(var(--input) / 0.55);
+  }
+
+  /* Pills: espresso by default; squash a touch when pressed */
   .btn {
-    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 text-sm font-semibold transition-[background-color,transform,box-shadow] duration-200;
+    @apply inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-sm font-semibold no-underline;
+    transition:
+      background-color var(--dur-base),
+      color var(--dur-base),
+      border-color var(--dur-base),
+      transform 380ms var(--ease-spring-out);
   }
   .btn:active {
-    transform: translateY(1px);
-  }
-  .btn-light {
-    background: #fff;
-    color: hsl(var(--band));
-  }
-  @media (hover: hover) {
-    .btn-light:hover {
-      background: hsl(var(--band-mute));
-    }
-  }
-  .btn-advance {
-    background: hsl(var(--additive));
-    color: hsl(var(--additive-foreground));
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.28),
-      0 6px 16px -8px hsl(158 84% 12% / 0.7);
-  }
-  @media (hover: hover) {
-    .btn-advance:hover {
-      background: hsl(158 84% 22%);
-    }
+    transform: scale(0.94, 0.9);
+    transition-duration: var(--dur-base), var(--dur-base), var(--dur-base), 90ms;
   }
   .btn-primary {
-    background: hsl(var(--primary));
-    color: hsl(var(--primary-foreground));
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+  .btn-outline {
+    @apply border bg-transparent;
+    border-color: hsl(var(--input) / 0.7);
+    color: hsl(var(--foreground));
+  }
+  .btn-cream {
+    background: hsl(var(--espresso-foreground));
+    color: hsl(var(--espresso));
   }
   @media (hover: hover) {
     .btn-primary:hover {
-      background: hsl(var(--primary) / 0.88);
+      background: hsl(var(--primary));
+      color: hsl(var(--primary-foreground));
     }
-  }
-  .btn-outline {
-    @apply border bg-card;
-    border-color: hsl(var(--input));
-  }
-  @media (hover: hover) {
     .btn-outline:hover {
-      background: hsl(var(--accent));
-      border-color: hsl(var(--primary));
+      border-color: hsl(var(--foreground));
+      background: hsl(var(--secondary));
+    }
+    .btn-cream:hover {
+      background: hsl(var(--background));
     }
   }
 
+  .icon-btn {
+    @apply inline-grid size-10 flex-shrink-0 place-items-center rounded-full;
+    color: hsl(var(--foreground));
+    transition:
+      background-color var(--dur-base),
+      transform 380ms var(--ease-spring-out);
+  }
+  .icon-btn:active {
+    transform: scale(0.9);
+  }
+  @media (hover: hover) {
+    .icon-btn:hover {
+      background: hsl(var(--secondary));
+    }
+  }
+
+  /* Ink link with a drawn underline that grows on hover */
+  /* Links: cobalt at rest with a hand-drawn underline that firms up on hover */
+  .ink-link {
+    color: hsl(var(--primary));
+    text-decoration: none;
+    background: var(--scribble) left 100% / 100% 6px no-repeat;
+    padding-bottom: 5px;
+    transition: opacity var(--dur-base);
+  }
+  @media (hover: hover) {
+    .ink-link:hover {
+      opacity: 0.8;
+    }
+  }
+  /* Section headings get a short hand-drawn underline */
+  .inked {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.55rem;
+  }
+  .inked::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(100%, 7.5rem);
+    height: 9px;
+    background: var(--scribble-ink) left center / 100% 100% no-repeat;
+  }
+
+  /* Hand-drawn strokes: every drawn thing shares this one line */
+  .ink {
+    fill: none;
+    stroke: hsl(var(--doodle-ink));
+    stroke-width: var(--ink-w, 2.25px);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
   article {
-    @apply prose-headings:scroll-mt-20 prose-headings:break-words prose-headings:font-display prose-headings:tracking-tight first:prose-headings:mt-0 prose-p:break-words prose-a:!break-words prose-a:!text-primary prose-a:!decoration-primary/40 prose-a:underline-offset-[3px] prose-a:transition-colors hover:prose-a:!decoration-primary prose-pre:!px-0 prose-img:mx-auto;
+    @apply prose-headings:scroll-mt-24 prose-headings:break-words prose-headings:font-normal prose-p:break-words prose-a:!break-words prose-a:!text-primary prose-a:!decoration-primary/40 prose-a:underline-offset-4 prose-a:transition-colors hover:prose-a:!decoration-primary prose-pre:!px-0 prose-img:mx-auto;
+
+    h2,
+    h3 {
+      font-family: 'Gambetta', ui-serif, Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      font-size: 1.85rem;
+      line-height: 1.1;
+    }
+    h3 {
+      font-size: 1.35rem;
+    }
 
     .katex-display {
       @apply overflow-x-auto overflow-y-hidden py-4;
     }
 
-    /* Removes background from <mark> elements */
     mark {
       @apply bg-transparent;
     }
 
-    /* Blanket syntax highlighting */
     code[data-theme*=' '] {
       span {
         color: var(--shiki-light);
       }
 
-      .dark & span {
-        color: var(--shiki-dark);
-      }
     }
 
-    /* Inline code */
     :not(pre) > code {
       @apply relative rounded bg-secondary px-[0.3rem] py-[0.2rem] font-mono text-sm font-medium;
     }
 
-    /* Code blocks */
     figure[data-rehype-pretty-code-figure] {
       @apply relative;
 
       [data-rehype-pretty-code-title] {
-        @apply break-words rounded-t-lg border-x border-t px-4 py-2 text-sm font-medium text-foreground;
+        @apply break-words rounded-t-xl border-x border-t px-4 py-2 text-sm font-medium text-foreground;
 
         & + pre {
           @apply mt-0 rounded-t-none;
@@ -497,7 +394,7 @@
       }
 
       pre {
-        @apply static max-h-[600px] overflow-auto rounded-lg border bg-card py-4 text-sm leading-loose;
+        @apply static max-h-[600px] overflow-auto rounded-md border bg-card py-4 text-sm leading-loose;
 
         > code {
           @apply whitespace-pre-wrap;
@@ -541,60 +438,14 @@
   }
 }
 
-/* Theme reveal: the new theme grows as a circle from the toggle button.
-   Scoped to html.theme-reveal so page-navigation view transitions are untouched.
-   The clip-path animation itself is run from the ThemeToggle script. */
-html.theme-reveal::view-transition-old(root),
-html.theme-reveal::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+/* Scroll reveal: content is visible by default; JS opts the page in with html[data-reveal]. */
+html[data-reveal] [data-rise]:not([data-shown]) {
+  opacity: 0;
+  transform: translateY(28px);
 }
-html.theme-reveal::view-transition-old(root) {
-  z-index: 1;
-}
-html.theme-reveal::view-transition-new(root) {
-  z-index: 2;
-  clip-path: circle(0px at var(--reveal-x, 50%) var(--reveal-y, 50%));
-}
-
-@keyframes theme-icon-in {
-  from {
-    opacity: 0;
-    transform: rotate(-90deg) scale(0.6);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-[data-theme-toggle][data-swapped] svg {
-  animation: theme-icon-in var(--dur-base) var(--ease-out-expo) both;
-}
-
-/* Reading progress: a 2px line on the header's bottom hairline that fills as you read.
-   Pure CSS scroll timeline; browsers without support simply do not show it. */
-.reading-progress {
-  display: none;
-}
-@supports (animation-timeline: scroll()) {
-  .reading-progress {
-    display: block;
-    position: fixed;
-    top: 55px;
-    left: 0;
-    right: 0;
-    height: 2px;
-    z-index: 30;
-    pointer-events: none;
-    background: hsl(var(--primary));
-    transform: scaleX(0);
-    transform-origin: left center;
-    animation: reading-progress linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-@keyframes reading-progress {
-  to {
-    transform: scaleX(1);
-  }
+[data-rise] {
+  transition:
+    opacity 900ms var(--ease-out-expo),
+    transform 900ms var(--ease-out-expo);
+  transition-delay: var(--rise-delay, 0ms);
 }

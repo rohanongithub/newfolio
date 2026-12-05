@@ -39,10 +39,10 @@ function buildToc(headings: Heading[]): Heading[] {
 
 <details
   data-toc-mobile
-  class="panel group col-start-2 mx-4 block p-4 xl:hidden"
+  class="sheet group col-start-2 mx-4 block p-4 xl:hidden"
 >
   <summary
-    class="panel-title flex cursor-pointer items-center justify-between group-open:pb-4"
+    class="serif flex cursor-pointer list-none items-center justify-between text-xl group-open:pb-4 [&::-webkit-details-marker]:hidden"
   >
     On this page
     <Icon
@@ -63,7 +63,7 @@ function buildToc(headings: Heading[]): Heading[] {
 </details>
 
 <nav
-  class="sticky top-[5.5rem] col-start-1 hidden h-[calc(100vh-5.5rem)] text-xs leading-4 xl:block"
+  class="sticky top-[3rem] col-start-1 hidden h-[calc(100vh-5.5rem)] text-xs leading-4 xl:block"
 >
   <div class="flex justify-end">
     <ScrollArea client:load className="max-h-[calc(100vh-8rem)]" type="always">
@@ -72,7 +72,7 @@ function buildToc(headings: Heading[]): Heading[] {
         id="toc-container"
       >
         <li>
-          <h2 class="panel-title mb-2">On this page</h2>
+          <h2 class="serif mb-2 text-lg">On this page</h2>
         </li>
         {toc.map((heading) => <TableOfContentsHeading heading={heading} />)}
       </ul>

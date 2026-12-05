@@ -7,7 +7,7 @@
 <figure class="not-prose my-8" data-diagram>
   <svg
     viewBox="0 0 300 384"
-    class="block h-auto w-full max-w-[380px]"
+    class="block h-auto w-full max-w-[520px]"
     role="img"
     aria-labelledby="sa-diagram-title sa-diagram-desc"
   >
@@ -89,13 +89,15 @@
 <style>
   .sa-node {
     fill: hsl(var(--background));
-    stroke: hsl(var(--input));
-    stroke-width: 1.5;
+    stroke: hsl(var(--doodle-ink));
+    stroke-width: 1.6;
   }
   .sa-key {
-    fill: hsl(var(--accent));
-    stroke: hsl(var(--primary));
-    stroke-width: 1.5;
+    fill: hsl(var(--doodle-butter) / 0.55);
+    stroke: hsl(var(--doodle-ink));
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .sa-title {
     font-size: 12px;
@@ -109,19 +111,21 @@
   .sa-key-title {
     font-size: 12px;
     font-weight: 600;
-    fill: hsl(var(--accent-foreground));
+    fill: hsl(var(--foreground));
   }
   .sa-key-sub {
     font-size: 12px;
-    fill: hsl(var(--accent-foreground));
+    fill: hsl(var(--foreground));
   }
   .sa-flow {
     fill: none;
-    stroke: hsl(var(--primary));
-    stroke-width: 1.5;
+    stroke: hsl(var(--doodle-ink));
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .sa-tip {
-    fill: hsl(var(--primary));
+    fill: hsl(var(--doodle-ink));
   }
 
   /* Static by default. The script arms a hidden start state only when the figure is below the

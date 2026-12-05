@@ -2,40 +2,33 @@
 version: 1
 slug: "src-pages-index-astro"
 primary_target: "src/pages/index.astro"
-related_targets: ["src/pages/about.astro","src/pages/blog"]
+related_targets: ["src/pages/about.astro","src/pages/projects/[id].astro"]
 ---
 
----
-version: 1
-slug: "src-pages-index-astro"
-primary_target: "src/pages/index.astro"
-related_targets: ["src/pages/about.astro","src/pages/blog"]
----
-
-# Surface brief: portfolio site (home + works + blog + taxonomy)
+# Surface brief: portfolio site (home, about, project pages, easel shell)
 
 ## Scope and mode
-Whole site. Home and Works are Persuade (recruiter acts: resume, email). Blog and post pages are Read. Taxonomy pages inherit the same shell.
+Whole site on branch `inspo`. Home and About are Persuade (recruiter acts: resume, email). Project pages are Read. Easel is Experience (mechanics unchanged, reskinned).
 
 ## Audience, job, action
-Recruiters and hiring managers skimming for candidates, or with a project to offer. Job: decide in seconds, then open the resume or email Rohan. Proof on hand: two projects so far (AEGIS and AuthScale, each opening its own page), one blog post, GitHub activity, a Google Drive resume. Nothing else may be claimed.
+Recruiters and hiring managers, often on a phone from a message link. Job: in seconds know Rohan is a backend-leaning SWE at TechCrafter who also draws, see four real projects, then email or open the resume. Proof on hand: AEGIS, AuthScale, XchangeCenter, StoxArena (own pages), resume experience (TechCrafter SWE and intern, SuprMentr intern), ten Procreate paintings, the Claim Yours visitor card. Nothing else may be claimed.
 
 ## Chosen direction
-Hiring Pipeline (assigned alternate chosen from the round: IMPECCABLE'S PICK). The site is a candidate record inside an applicant-tracking tool. Memorable moment: "Advance to interview" slides the stage marker from Screening to Interview, then opens a prefilled email.
+Pinned by the user: the taste of belleduffner.com and diabrowser.com (user supplied both sites and a screen recording; user approved the plan). Memorable moment: the hand-drawn doodle field sketches itself around the greeting, and a line-drawn 21-year-old guy with a laptop sits on the horizon line.
 
 ## Unresolved
-Production domain; canonical resume link; whether to keep the GitHub heatmap when no build token exists.
+Hero line (three drafts offered), footer line, About bio draft, project photo list, school rows under Education.
 
 ## Direction contract
 
-THESIS: The portfolio is the recruiter's own tool: Rohan's candidate record, already in Screening, with the work attached and one honest action. It refuses the hero-plus-project-card-grid and the dark bento.
+THESIS: A sketchbook that ships: Rohan's site reads like his own drawing pad, where doodles of stars and servers share one ink line, and the work arrives as big framed photographs. It refuses the candidate-record panels and the dark bento.
 
-OWN-WORLD: Cobalt (#2340F5) owns the profile band and the stage rail; ground is cool paper-white with hairline-bordered panels and data rows, ink #0E1220. Advance is signal green, Screening is an amber chip. Stack is a uniform grid of monochrome icon tiles. Type: Instrument Sans for name and headings, Hanken Grotesk for UI, JetBrains Mono only for dates, IDs and tabular data. Components: stage stepper, tab bar with counts, status chips, dense rows, Details key-value rail, activity timeline. Light and dark themes (dark added at the owner's request after the first review): dark is an ink-navy ground tinted toward cobalt, the band deepens, links and the active tab lift to periwinkle. Theme follows the system until the visitor toggles; the choice persists.
+OWN-WORLD: Warm paper ground with espresso ink, one cobalt accent for links, focus and the active state; doodle fills in sky, leaf, tomato and butter. Every drawn thing (doodles, wordmark, diagrams, icons) uses one uniform round ink weight. Type: Instrument Serif for display and captions, Hanken Grotesk for UI, JetBrains Mono only for dates and meta. Components: rounded photo work cards with a floating window sketch, dashed hairline cards, espresso pills that squash when pressed, + accordions, a curved espresso footer with draggable pills, a rotating stamp. Dark theme is espresso ground with paper ink.
 
-STORY: The visitor understands in seconds who Rohan is (SWE at TechCrafter, BTech CSE, JSSATE), sees real work attached below, and believes he is capable. They open the resume or advance him to interview by email.
+STORY: The visitor meets a person, not a record: a greeting in serif surrounded by drawings, then four projects shown big, then the paintings, then a warm invitation to talk. They believe he builds careful systems and has taste; they email or open the resume from the floating pill.
 
-FIRST VIEWPORT: Top bar: wordmark left (no logo mark), tabs and theme toggle right (Overview, Works, Blog). Below, a full-width cobalt band: initials tile and the name at display scale left, status chip "Open to projects", the four-stage rail along the band's bottom edge with Screening lit, and at right the white Resume button plus the green Advance to interview button. Under the band the first rows of Work samples begin above the fold.
+FIRST VIEWPORT: Centered handwritten "rohan" wordmark with Work and Easel left, About and Resume right. Below, an arc of about sixteen ink doodles around a centered three-line serif greeting (first line ink, rest warm gray), espresso "Let's chat" pill with status beside it, then a horizon line spanning the content width with a cat at left and the laptop guy at right. The top edge of the first two work photos peeks above the fold.
 
-FORM: Applicant-tracking candidate record (my own list, position 1, top-ranked pick; seed key 5f4b663a). Pipeline stage as the signature: the rail moves.
+FORM: Illustrated sketchbook portfolio (user-pinned; position 1 of my list); seed key 56f0eb74. Raise from the rubber-hose cel challenger (declined, loses both axes): one uniform confident ink weight across every drawn element, and controls that squash on press.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

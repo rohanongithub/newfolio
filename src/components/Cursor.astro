@@ -1,0 +1,179 @@
+---
+// A round cursor that trails the pointer (mouse and trackpad only).
+// Over links and buttons it swells into a ring; over anything with data-cursor="Label"
+// it becomes a pill carrying that label. Touch devices never see it.
+---
+
+<div class="cursor" data-cursor-el aria-hidden="true">
+  <span class="cursor-label" data-cursor-label></span>
+  <svg viewBox="0 0 20 10" class="cursor-arrow"><path d="M1.5 5.4C6 4.6 11.4 5.2 17.6 5M13.6 1.6L17.8 5L13.4 8.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+</div>
+
+<style is:global>
+  @media (hover: hover) and (pointer: fine) {
+    html.has-cursor,
+    html.has-cursor * {
+      cursor: none !important;
+    }
+    html.has-cursor input,
+    html.has-cursor textarea,
+    html.has-cursor [contenteditable='true'] {
+      cursor: text !important;
+    }
+  }
+  .cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    border-radius: 999px;
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transform: translate(var(--cx, -100px), var(--cy, -100px)) translate(-50%, -50%) scale(var(--cs, 1));
+    transition:
+      width 320ms var(--ease-out-expo),
+      height 320ms var(--ease-out-expo),
+      padding 320ms var(--ease-out-expo),
+      background-color 250ms,
+      opacity 200ms;
+    will-change: transform;
+  }
+  html.has-cursor .cursor {
+    display: inline-flex;
+  }
+  .cursor[data-hidden] {
+    opacity: 0;
+  }
+  .cursor[data-state='link'] {
+    width: 42px;
+    height: 42px;
+    background: hsl(var(--foreground) / 0.14);
+    box-shadow: inset 0 0 0 1.5px hsl(var(--foreground));
+  }
+  .cursor-label,
+  .cursor-arrow {
+    display: none;
+  }
+  .cursor[data-state='label'] {
+    width: auto;
+    height: 40px;
+    padding: 0 1.05rem;
+  }
+  .cursor[data-state='label'] .cursor-label {
+    display: inline;
+  }
+  .cursor[data-state='label'] .cursor-arrow {
+    display: block;
+    width: 1rem;
+    height: 0.6rem;
+  }
+  /* On the espresso footer the dot turns cream */
+  .cursor[data-invert] {
+    background: hsl(var(--espresso-foreground));
+    color: hsl(var(--espresso));
+  }
+  .cursor[data-invert][data-state='link'] {
+    background: hsl(var(--espresso-foreground) / 0.16);
+    box-shadow: inset 0 0 0 1.5px hsl(var(--espresso-foreground));
+  }
+</style>
+
+<script>
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)')
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let x = -100
+  let y = -100
+  let cx = -100
+  let cy = -100
+  let scale = 1
+  let raf = 0
+  let started = false
+
+  const el = () => document.querySelector<HTMLElement>('[data-cursor-el]')
+
+  function frame() {
+    const c = el()
+    if (!c) {
+      raf = 0
+      return
+    }
+    const k = reduce.matches ? 1 : 0.55
+    cx += (x - cx) * k
+    cy += (y - cy) * k
+    c.style.setProperty('--cx', `${cx.toFixed(1)}px`)
+    c.style.setProperty('--cy', `${cy.toFixed(1)}px`)
+    c.style.setProperty('--cs', String(scale))
+    raf = Math.abs(x - cx) + Math.abs(y - cy) > 0.3 ? requestAnimationFrame(frame) : 0
+  }
+  const kick = () => {
+    if (!raf) raf = requestAnimationFrame(frame)
+  }
+
+  function describe(target: Element | null) {
+    const c = el()
+    if (!c || !target) return
+    const labelled = target.closest<HTMLElement>('[data-cursor]')
+    const typing = target.closest('input, textarea, [contenteditable="true"]')
+    const link = target.closest('a, button, summary, label, [role="button"], [data-tag], [data-doodle]')
+    c.toggleAttribute('data-invert', !!target.closest('.on-espresso'))
+    c.toggleAttribute('data-hidden', !!typing)
+    if (labelled) {
+      c.dataset.state = 'label'
+      const label = c.querySelector('[data-cursor-label]')
+      if (label) label.textContent = labelled.dataset.cursor ?? ''
+    } else if (link) {
+      c.dataset.state = 'link'
+    } else {
+      delete c.dataset.state
+    }
+  }
+
+  function start() {
+    if (started || !fine.matches) return
+    started = true
+    document.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType !== 'mouse') return
+        const root = document.documentElement
+        if (!root.classList.contains('has-cursor') && el()) root.classList.add('has-cursor')
+        x = event.clientX
+        y = event.clientY
+        if (cx < -50) {
+          cx = x
+          cy = y
+        }
+        el()?.removeAttribute('data-hidden')
+        describe(event.target as Element)
+        kick()
+      },
+      { passive: true },
+    )
+    document.addEventListener('pointerdown', () => {
+      scale = 0.82
+      kick()
+    })
+    document.addEventListener('pointerup', () => {
+      scale = 1
+      kick()
+    })
+    document.documentElement.addEventListener('mouseleave', () => el()?.setAttribute('data-hidden', ''))
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    // Pages without the cursor element (the Easel) keep the normal pointer.
+    document.documentElement.classList.toggle('has-cursor', false)
+    if (el()) start()
+  })
+</script>

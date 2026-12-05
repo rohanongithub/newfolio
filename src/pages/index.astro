@@ -1,41 +1,22 @@
 ---
-import CandidateBand from '@/components/CandidateBand.astro'
-import ClaimCard from '@/components/ClaimCard.astro'
-import Container from '@/components/Container.astro'
-import Crab from '@/components/Crab.astro'
-import CopyEmail from '@/components/CopyEmail.astro'
-import Github from '@/components/Github.astro'
-import WorkRow from '@/components/WorkRow.astro'
+import WorkCard from '@/components/WorkCard.astro'
+import DoodleHero from '@/components/home/DoodleHero.astro'
 import { PROFILE, SITE, SOCIAL_LINKS } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
-import { getWorks } from '@/lib/works'
-import { Icon } from 'astro-icon/components'
 import { getArt } from '@/lib/art'
+import { getWorks } from '@/lib/works'
 import { Image } from 'astro:assets'
 
 const works = (await getWorks()).slice(0, SITE.NUM_WORKS_ON_HOMEPAGE)
-
 const art = await getArt()
 
-const github = SOCIAL_LINKS.find((l) => l.label === 'GitHub')!.href
-const twitter = SOCIAL_LINKS.find((l) => l.label === 'Twitter')!.href
+// Two masonry columns like Belle's: each column alternates a wide card and a taller one.
+const left = works.filter((_, i) => i % 2 === 0)
+const right = works.filter((_, i) => i % 2 === 1)
+const shape = (col: number, row: number) => ((col + row) % 2 === 0 ? 'wide' : 'tall')
 
-const details: {
-  label: string
-  value: string
-  href?: string
-  chip?: boolean
-  copy?: boolean
-}[] =
-  [
-    { label: 'Role', value: PROFILE.role },
-    { label: 'Education', value: PROFILE.education },
-    { label: 'Location', value: PROFILE.location },
-    { label: 'Status', value: PROFILE.status, chip: true },
-    { label: 'Email', value: SITE.EMAIL, href: `mailto:${SITE.EMAIL}`, copy: true },
-    { label: 'GitHub', value: 'rohanongithub', href: github },
-    { label: 'Twitter', value: '@rohxnp', href: twitter },
-  ]
+const github = SOCIAL_LINKS.find((l) => l.label === 'GitHub')!.href
+const linkedin = SOCIAL_LINKS.find((l) => l.label === 'LinkedIn')!.href
 
 // Person structured data for search engines: only facts already shown on the site.
 const personLd = {
@@ -45,172 +26,191 @@ const personLd = {
   jobTitle: 'Software Engineer',
   worksFor: { '@type': 'Organization', name: PROFILE.employer },
   url: SITE.SITEURL,
-  sameAs: [github, twitter],
+  sameAs: [github, linkedin],
 }
-
-const stack = [
-  { name: 'Docker', icon: 'docker' },
-  { name: 'AWS', icon: 'amazonwebservices' },
-  { name: 'Node.js', icon: 'nodedotjs' },
-]
 ---
 
-<Layout title="Overview" description={SITE.DESCRIPTION} jsonLd={personLd}>
-  <CandidateBand />
+<Layout title="Rohan" description={SITE.DESCRIPTION} jsonLd={personLd}>
+  <DoodleHero />
 
-  <Container
-    class="grid grid-cols-[minmax(0,1fr)] gap-8 pt-8 sm:pt-10 lg:grid-cols-[minmax(0,1fr)_20rem]"
-  >
-    <div class="flex flex-col gap-8 lg:[&>section:last-of-type]:flex-1">
-      <section class="panel overflow-hidden" aria-labelledby="works-title" data-crab-perch>
-        <header
-          class="flex items-baseline justify-between gap-4 border-b px-4 py-4 sm:px-5"
-        >
-          <h2 id="works-title" class="panel-title">Work samples</h2>
-          <a
-            href="/about"
-            class="group -my-1.5 flex items-center gap-1 py-1.5 text-sm font-semibold text-primary no-underline"
-          >
-            All works
-            <Icon
-              name="lucide:arrow-right"
-              class="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
-            />
-          </a>
-        </header>
-        <ul class="divide-y">
-          {
-            works.map((work) => (
-              <li>
-                <WorkRow work={work} />
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+  <section id="work" class="page-x scroll-mt-8" aria-labelledby="work-title">
+    <h2 id="work-title" class="sr-only">Work</h2>
+    <div class="work-cols">
+      <ul class="work-col">
+        {left.map((work, r) => <li data-rise style={`--o:${r * 2}`}><WorkCard work={work} shape={shape(0, r)} eager={r === 0} /></li>)}
+      </ul>
+      <ul class="work-col">
+        {right.map((work, r) => <li data-rise style={`--o:${r * 2 + 1}`}><WorkCard work={work} shape={shape(1, r)} eager={r === 0} /></li>)}
+      </ul>
+    </div>
+  </section>
 
-      <section class="panel overflow-hidden" aria-labelledby="easel-title" data-crab-perch>
-        <a
-          href="/easel"
-          class="block no-underline focus-visible:outline-offset-[-2px]"
-        >
-          <header class="flex items-baseline justify-between gap-4 border-b px-4 py-4 sm:px-5">
-            <h2 id="easel-title" class="panel-title">Easel</h2>
-            <span class="flex items-center gap-1 text-sm font-semibold text-primary">
-              Open gallery
-              <Icon name="lucide:arrow-right" class="size-4" />
-            </span>
-          </header>
-          <div class="flex items-center gap-4 px-4 py-4 sm:px-5">
-            <ul class="flex flex-shrink-0 items-end gap-2" aria-hidden="true">
-              {
-                art.slice(0, 4).map((piece, i) => (
-                  <li class="easel-thumb" style={`--i:${i}`}>
+  <section class="strip-section" aria-labelledby="easel-title">
+    <div class="page-x flex items-end justify-between gap-x-8 gap-y-3" data-rise>
+      <h2 id="easel-title" class="serif strip-title text-muted-foreground">
+        Paintings and other things I make in my <span class="text-foreground">free time.</span>
+      </h2>
+      <a href="/easel" class="strip-all text-muted-foreground no-underline hover:text-foreground">View all</a>
+    </div>
+    <div class="page-x" data-rise>
+      <div class="ticker" data-ticker>
+        {
+          [0, 1].map((copy) => (
+            <ul class="ticker-row" aria-hidden={copy === 1 ? 'true' : undefined}>
+              {art.map((piece, i) => (
+                <li style={`--h:${[25.3, 30.8, 27.6, 29.2, 23, 28][i % 6]}`}>
+                  <a
+                    href="/easel"
+                    class="strip-tile"
+                    aria-label={`${piece.title}, open the easel`}
+                    tabindex={copy === 1 ? -1 : undefined}
+                    data-cursor="View easel"
+                  >
                     <Image
                       src={piece.image}
-                      alt=""
-                      width={96}
-                      height={96}
+                      alt={copy === 1 ? '' : piece.alt}
+                      widths={[400, 700]}
+                      sizes="(min-width: 640px) 26vw, 60vw"
                       loading="lazy"
-                      class="h-12 w-10 object-cover sm:h-14 sm:w-12"
+                      class="strip-img"
                     />
-                  </li>
-                ))
-              }
+                  </a>
+                </li>
+              ))}
             </ul>
-            <p class="text-sm text-muted-foreground">
-              Walk the gallery.
-            </p>
-          </div>
-        </a>
-      </section>
-
-      <Github />
+          ))
+        }
+      </div>
     </div>
-
-    <aside
-      aria-label="Candidate details"
-      class="flex flex-col gap-8 lg:[&>section:last-of-type]:flex-1"
-    >
-      <section class="panel p-4 sm:p-5" aria-labelledby="details-title" data-crab-perch>
-        <h2 id="details-title" class="panel-title">Details</h2>
-        <dl class="mt-2 divide-y text-sm">
-          {
-            details.map((item) => (
-              <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
-                <dt class="flex-shrink-0 text-muted-foreground">{item.label}</dt>
-                <dd class="ml-auto min-w-0 break-words text-right font-medium">
-                  {item.chip ? (
-                    <span class="chip chip-amber">{item.value}</span>
-                  ) : item.href ? (
-                    <span class="inline-flex items-center gap-1">
-                      {item.copy && <CopyEmail value={item.value} />}
-                      <a
-                        href={item.href}
-                        target={item.href.startsWith('mailto:') ? undefined : '_blank'}
-                        rel={item.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                        class="-my-1 py-1 text-primary underline decoration-primary/30 hover:decoration-primary"
-                      >
-                        {item.value}
-                      </a>
-                    </span>
-                  ) : (
-                    item.value
-                  )}
-                </dd>
-              </div>
-            ))
-          }
-        </dl>
-        <a
-          href={PROFILE.resume}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group mt-2 flex items-center gap-3 rounded-md border p-3 no-underline transition-colors duration-200 hover:border-primary hover:bg-accent"
-        >
-          <span
-            class="grid size-10 flex-shrink-0 place-items-center rounded-md bg-accent text-primary"
-          >
-            <Icon name="lucide:file-text" class="size-5" />
-          </span>
-          <span class="min-w-0 flex-1">
-            <span class="block text-sm font-semibold">Resume</span>
-            <span class="block text-xs text-muted-foreground">Opens on Google Drive</span>
-          </span>
-          <Icon
-            name="lucide:arrow-up-right"
-            class="size-4 text-muted-foreground transition-colors group-hover:text-primary"
-          />
-          <span class="sr-only">(opens in a new tab)</span>
-        </a>
-      </section>
-
-      <section class="panel p-4 sm:p-5" aria-labelledby="stack-title" data-crab-perch>
-        <h2 id="stack-title" class="panel-title">Stack</h2>
-        <ul class="mt-4 grid grid-cols-3 gap-2">
-          {
-            stack.map((tool) => (
-              <li class="flex flex-col items-center justify-center gap-2.5 rounded-md border bg-background px-1 py-3.5 text-center">
-                <Icon name={`simple-icons:${tool.icon}`} class="size-6" />
-                <span class="text-xs font-medium leading-none">{tool.name}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <ClaimCard />
-    </aside>
-  </Container>
-
-  <Crab />
+  </section>
 </Layout>
 
 <style>
-  .easel-thumb {
-    border: 1px solid hsl(var(--border));
-    border-radius: 4px;
+  .work-cols {
+    display: grid;
+    gap: clamp(2.5rem, 2vw, 2rem) 1.4vw;
+  }
+  .work-col {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(2.5rem, 3.4vw, 3.5rem);
+  }
+  @media (min-width: 640px) {
+    .work-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  /* Phones: one column in project order */
+  @media (max-width: 639px) {
+    .work-cols {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+    .work-col {
+      display: contents;
+    }
+    .work-col > li {
+      order: var(--o);
+    }
+    .work-cols {
+      gap: 2.75rem;
+      padding: 0 4.5vw;
+    }
+  }
+
+  .strip-section {
+    margin-top: clamp(6rem, 11vw, 11rem);
+  }
+  .strip-title {
+    max-width: 17em;
+    font-size: clamp(1.75rem, 2.2vw + 0.3rem, 2.75rem);
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
+  .strip-all {
+    white-space: nowrap;
+    font-size: clamp(0.95rem, 1.1vw, 1.2rem);
+    padding-bottom: 0.4em;
+    transition: color var(--dur-base);
+  }
+  /* Paintings ticker, like Belle's: drifts left on its own, slows under the cursor,
+     fades at both edges, pictures top-aligned at a few different heights. */
+  .ticker {
+    display: flex;
+    gap: 10px;
+    margin-top: clamp(1.75rem, 3vw, 3rem);
     overflow: hidden;
-    line-height: 0;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  }
+  .ticker-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex-shrink: 0;
+    transform: translateX(var(--tx, 0px));
+    will-change: transform;
+  }
+  .strip-tile {
+    display: block;
+    height: clamp(11rem, calc(var(--h) * 1vw), 34rem);
+    overflow: hidden;
+    border-radius: 4px;
+    background: hsl(var(--secondary));
+  }
+  .strip-tile :global(.strip-img) {
+    display: block;
+    height: 100%;
+    width: auto;
+    transition: transform 900ms var(--ease-out-expo);
+  }
+  @media (hover: hover) {
+    .strip-tile:hover :global(.strip-img) {
+      transform: scale(1.03);
+    }
   }
 </style>
+
+<script>
+  // The ticker: about 40px a second, a third of that while hovered, paused off screen.
+  const SPEED = 60
+  function initTicker() {
+    const ticker = document.querySelector<HTMLElement>('[data-ticker]')
+    if (!ticker || ticker.dataset.bound) return
+    ticker.dataset.bound = 'true'
+    // Reduce Motion: keep a slow, gentle drift instead of stopping (owner's call, like Belle's).
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0.5 : 1
+    const rows = [...ticker.querySelectorAll<HTMLElement>('.ticker-row')]
+    let x = 0
+    let factor = 1
+    let target = 1
+    let visible = false
+    let raf = 0
+    let last = 0
+    const gap = 10
+    const step = (now: number) => {
+      const dt = Math.min((now - last) / 1000, 0.12)
+      last = now
+      factor += (target - factor) * Math.min(1, dt * 6)
+      const width = rows[0].offsetWidth + gap
+      x -= SPEED * calm * factor * dt
+      if (width > 0 && -x >= width) x += width
+      rows.forEach((r) => r.style.setProperty('--tx', `${x.toFixed(2)}px`))
+      raf = visible ? requestAnimationFrame(step) : 0
+    }
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible && !raf) {
+        last = performance.now()
+        raf = requestAnimationFrame(step)
+      }
+    }).observe(ticker)
+    // Only a mouse slows it; a finger on a phone should not leave it crawling.
+    ticker.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse') target = 1 / 3
+    })
+    ticker.addEventListener('pointerleave', () => (target = 1))
+  }
+  document.addEventListener('astro:page-load', initTicker)
+</script>

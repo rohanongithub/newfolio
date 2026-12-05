@@ -21,6 +21,39 @@
         "value": "cubic-bezier(0.3, 2.2, 0.6, 1)",
         "createdAt": "2026-09-22T17:02:14.616Z",
         "reason": "user confirmed: strengthened the mobile-nav bounce curve overshoot amplitude on request"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-05T16:17:49.532Z",
+        "reason": "user confirmed Instrument Serif download for the inspo redesign; DESIGN.md is rewritten at finish"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-05T16:49:03.760Z",
+        "reason": "user confirmed Instrument Serif download as the free stand-in for the inspo sites' serif"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "gambetta",
+        "createdAt": "2026-12-05T17:08:27.670Z",
+        "reason": "user picked Gambetta from a side-by-side comparison"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-05T17:08:56.913Z",
+        "reason": "kept only for the visitor-card canvas engine, which the approved plan left untouched"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "scripts/og-template.html"
+        ],
+        "createdAt": "2026-12-05T18:23:40.311Z",
+        "reason": "user confirmed warm cream palette (Belle-matched, chose warm cream + cobalt)"
       }
     ]
   }
