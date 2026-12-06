@@ -1,6 +1,6 @@
 ---
 org: TechCrafter
-role: SWE Intern
+role: Software Engineer Intern
 when: June 2026
 kind: work
 order: 2

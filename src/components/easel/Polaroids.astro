@@ -14,7 +14,9 @@ const pieces = await Promise.all(
   art.map(async (piece) => {
     const large = await getImage({ src: piece.image, width: Math.min(piece.image.width, 2400), format: 'webp' })
     const full = await getImage({ src: piece.image, width: Math.min(piece.image.width, 4800), format: 'webp' })
-    return { ...piece, large: large.src, full: full.src }
+    // The download is the untouched original size and format (PNG from Procreate), not the viewer's WebP.
+    const original = await getImage({ src: piece.image, format: piece.image.format })
+    return { ...piece, large: large.src, full: full.src, original: original.src, ext: piece.image.format === 'jpg' ? 'jpg' : piece.image.format }
   }),
 )
 
@@ -45,6 +47,8 @@ const meta = (p: Piece) => [p.medium, p.year].filter(Boolean).join(', ')
                 data-index={i}
                 data-large={piece.large}
                 data-full={piece.full}
+                data-download={piece.original}
+                data-ext={piece.ext}
                 data-title={piece.title}
                 data-meta={meta(piece)}
                 data-alt={piece.alt}

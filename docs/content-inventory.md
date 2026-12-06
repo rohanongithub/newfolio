@@ -19,7 +19,7 @@
 
 - `src/content/blog/portfolio-journey/index.mdx`: "My portfolio Journey", 2025-01-31, with `2024.png`.
 - `src/content/authors/rohan.md`
-- `src/content/projects/aegis.md`: AEGIS, the owner's project (solo, 2026, in progress). Its tile opens `/projects/aegis`, which shows the full write-up.
+- `src/content/projects/aegis.md`: AEGIS, the owner's project (team, 2026, in progress). Its tile opens `/projects/aegis`, which shows the full write-up.
 - `src/content/projects/authscale.mdx`: AuthScale (solo, 2026, completed). Its tile opens `/projects/authscale`. MDX so it can embed `src/components/diagrams/AuthScaleArchitecture.astro`, an inline SVG of the AWS architecture.
 
 ## Assets

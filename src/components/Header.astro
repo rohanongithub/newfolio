@@ -178,6 +178,10 @@ const linkClass = (active: boolean) => [
   }
   :global(.head-mark) {
     height: clamp(2.1rem, 2.7vw, 3.3rem);
+    width: auto;
+    display: block;
+    /* The word's body (not the tall h) sits low in the picture; lift it onto the links' line. */
+    transform: translateY(-17%);
   }
 
   /* Phone menu, like Belle's: a cream panel drops from under the bar, links right-aligned. */

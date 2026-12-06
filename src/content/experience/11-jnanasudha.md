@@ -5,5 +5,3 @@ when: 2020 to 2022
 kind: education
 order: 11
 ---
-
-Scored 93 percent.

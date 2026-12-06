@@ -51,8 +51,10 @@ const school = rows.filter((r) => r.kind === 'education')
                 <span class="xp-when">{r.when}</span>
                 <span class="xp-plus" aria-hidden="true" />
               </summary>
-              <div class="xp-body prose max-w-none prose-p:my-0 prose-ul:my-0 prose-li:my-1">
-                <r.Content />
+              <div class="xp-clip">
+                <div class="xp-body prose max-w-none prose-p:my-0 prose-ul:my-0 prose-li:my-1">
+                  <r.Content />
+                </div>
               </div>
             </details>
           ))
@@ -63,19 +65,15 @@ const school = rows.filter((r) => r.kind === 'education')
       <div class="rows">
         {
           school.map((r) => (
-            <details class="xp">
-              <summary>
+            <div class="xp xp-static">
+              <div class="xp-head">
                 <span class="min-w-0">
                   <span class="xp-org">{r.org}</span>
                   <span class="xp-role">{r.role}</span>
                 </span>
                 <span class="xp-when">{r.when}</span>
-                <span class="xp-plus" aria-hidden="true" />
-              </summary>
-              <div class="xp-body prose max-w-none prose-p:my-0">
-                <r.Content />
               </div>
-            </details>
+            </div>
           ))
         }
       </div>
@@ -96,7 +94,7 @@ const school = rows.filter((r) => r.kind === 'education')
     }
   }
   .portrait {
-    width: min(62%, 26rem);
+    width: min(61%, 26rem);
     margin: 0 auto clamp(2.5rem, 4vw, 4rem);
   }
   .about-title {
@@ -129,10 +127,10 @@ const school = rows.filter((r) => r.kind === 'education')
     color: hsl(var(--muted-foreground));
   }
   .rows {
-    margin-top: clamp(2rem, 4vw, 4rem);
+    margin-top: clamp(0.5rem, 1.2vw, 1rem);
   }
   .edu-label {
-    margin-top: clamp(3.5rem, 6vw, 6rem);
+    margin-top: clamp(2.5rem, 4vw, 4rem);
     font-size: 0.8rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -208,18 +206,30 @@ const school = rows.filter((r) => r.kind === 'education')
     transform: translate(-50%, -50%) rotate(90deg);
   }
   /* Open: a proper cross */
-  .xp[open] .xp-plus {
+  .xp[open]:not([data-closing]) .xp-plus {
     transform: rotate(45deg);
   }
-  .xp::details-content {
-    block-size: 0;
-    overflow: clip;
-    transition:
-      block-size 500ms var(--ease-out-expo),
-      content-visibility 500ms allow-discrete;
+  .xp-clip {
+    overflow: hidden;
   }
-  .xp[open]::details-content {
-    block-size: auto;
+  /* A closed row takes no room (its padded body used to leave a gap under the title). */
+  details.xp:not([open]) .xp-clip {
+    display: none;
+  }
+  .xp-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 1rem clamp(1.5rem, 3vw, 3.5rem);
+    padding: clamp(1.1rem, 1.9vw, 1.9rem) 0;
+  }
+  @media (max-width: 520px) {
+    .xp-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .xp-head .xp-when {
+      padding-top: 0;
+    }
   }
   .xp-body {
     padding: 0 3rem clamp(1.4rem, 2.6vw, 2.6rem) 0;
@@ -247,3 +257,49 @@ const school = rows.filter((r) => r.kind === 'education')
     }
   }
 </style>
+
+<script>
+  // Safari has no ::details-content, so the open and close are animated here (height on the clip box).
+  function initRows() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    document.querySelectorAll<HTMLDetailsElement>('details.xp').forEach((row) => {
+      if (row.dataset.bound) return
+      row.dataset.bound = 'true'
+      const summary = row.querySelector('summary')!
+      const clip = row.querySelector<HTMLElement>('.xp-clip')!
+      let anim: Animation | null = null
+      const run = (from: number, to: number, done: () => void) => {
+        anim?.cancel()
+        anim = clip.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+          duration: 480,
+          easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        })
+        anim.onfinish = () => {
+          anim = null
+          done()
+        }
+        anim.oncancel = () => {
+          anim = null
+        }
+      }
+      summary.addEventListener('click', (event) => {
+        if (reduce) return
+        event.preventDefault()
+        // A closed row can still report its content height, so start an opening row from 0.
+        const from = row.open ? clip.offsetHeight : 0
+        if (!row.open) {
+          delete row.dataset.closing
+          row.open = true
+          run(from, clip.scrollHeight, () => {})
+        } else {
+          row.dataset.closing = 'true'
+          run(from, 0, () => {
+            row.open = false
+            delete row.dataset.closing
+          })
+        }
+      })
+    })
+  }
+  document.addEventListener('astro:page-load', initRows)
+</script>

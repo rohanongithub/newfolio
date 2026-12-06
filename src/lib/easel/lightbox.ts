@@ -24,6 +24,7 @@ export function createLightbox({ gsap, buttons, onClose }: Options) {
   const prev = root.querySelector<HTMLElement>('[data-lb-prev]')!
   const next = root.querySelector<HTMLElement>('[data-lb-next]')!
   const close = root.querySelector<HTMLElement>('[data-lb-close]')!
+  const save = root.querySelector<HTMLAnchorElement>('[data-lb-download]')!
 
   const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const dur = (s: number) => (reduce() ? 0 : s)
@@ -112,6 +113,8 @@ export function createLightbox({ gsap, buttons, onClose }: Options) {
     title.textContent = b.dataset.title ?? ''
     meta.textContent = b.dataset.meta ?? ''
     img.src = b.dataset.large ?? ''
+    save.href = b.dataset.download ?? b.dataset.full ?? '#'
+    save.download = `${(b.dataset.title ?? 'artwork').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.${b.dataset.ext ?? 'png'}`
     try {
       await img.decode()
     } catch {
@@ -291,7 +294,7 @@ export function createLightbox({ gsap, buttons, onClose }: Options) {
     else if (e.key === '+' || e.key === '=') setZoom(s * 1.4, 0, 0, true)
     else if (e.key === '-') setZoom(s / 1.4, 0, 0, true)
     else if (e.key === 'Tab') {
-      const focusables = [prev, next, close]
+      const focusables = [prev, next, save, close]
       const i = focusables.indexOf(document.activeElement as HTMLElement)
       e.preventDefault()
       focusables[(i + (e.shiftKey ? -1 : 1) + focusables.length) % focusables.length].focus()
@@ -305,6 +308,7 @@ export function createLightbox({ gsap, buttons, onClose }: Options) {
   stage.addEventListener('wheel', onWheel, { passive: false })
   document.addEventListener('keydown', onKey)
   window.addEventListener('resize', fit)
+  window.visualViewport?.addEventListener('resize', fit)
   const onPrev = () => go(-1)
   const onNext = () => go(1)
   prev.addEventListener('click', onPrev)
@@ -321,6 +325,7 @@ export function createLightbox({ gsap, buttons, onClose }: Options) {
       stage.removeEventListener('wheel', onWheel)
       document.removeEventListener('keydown', onKey)
       window.removeEventListener('resize', fit)
+      window.visualViewport?.removeEventListener('resize', fit)
       prev.removeEventListener('click', onPrev)
       next.removeEventListener('click', onNext)
       close.removeEventListener('click', shut)

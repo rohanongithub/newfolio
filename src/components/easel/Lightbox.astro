@@ -1,5 +1,4 @@
 ---
-import { Icon } from 'astro-icon/components'
 ---
 
 <div class="lb" data-lightbox hidden role="dialog" aria-modal="true" aria-label="Artwork viewer">
@@ -8,18 +7,24 @@ import { Icon } from 'astro-icon/components'
     <img class="lb-img" data-lb-img alt="Artwork" draggable="false" />
   </div>
   <div class="lb-bar">
-    <p class="lb-caption"><span data-lb-title></span> <span data-lb-meta class="lb-meta"></span></p>
+    <p class="lb-caption">
+      <span class="lb-name" data-lb-title></span>
+      <span data-lb-meta class="lb-meta"></span>
+    </p>
     <div class="lb-actions">
-      <button type="button" data-lb-close aria-label="Close viewer">
-        <Icon name="lucide:x" class="size-5" aria-hidden="true" />
+      <a class="lb-btn lb-save" data-lb-download download href="#" aria-label="Download this piece">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.3 3.2C11.6 6.4 12.5 9.6 11.9 12.4C11.7 13.6 12.1 14.6 11.9 15.7M6.2 10.6C7.4 11.8 8.2 13.6 9.6 14.4C10.6 15 11.4 15.9 12 16.4C13.4 15 14.6 13.8 15.9 12.6C16.6 11.9 17.5 11.4 18.1 10.2M3.8 19.6C7.4 19.9 9.8 19.1 13.2 19.7C15.8 20.1 18 19.3 20.4 19.9M5.1 20.9C9 20.5 14 21.1 19 20.6" /></svg>
+      </a>
+      <button type="button" class="lb-btn" data-lb-close aria-label="Close viewer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 5.1C7.4 7.2 8.6 9.4 11.2 11.8C13.6 14.2 15.8 16.2 19.4 19.4M19.1 4.4C16.2 7.6 14.2 9.2 11.8 12.2C9.4 14.8 7.6 17.2 4.9 19.9" /></svg>
       </button>
     </div>
   </div>
-  <button type="button" class="lb-side lb-side-prev" data-lb-prev aria-label="Previous piece">
-    <Icon name="lucide:chevron-left" class="size-6" aria-hidden="true" />
+  <button type="button" class="lb-btn lb-side lb-side-prev" data-lb-prev aria-label="Previous piece">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 4.1C13.2 6.6 10.6 9.4 8.4 11.1C7.8 11.6 7.1 11.9 6.8 12.4C8.4 13.6 11.2 16.4 12.9 17.8C14 18.8 15 19.6 16.4 20.2" /></svg>
   </button>
-  <button type="button" class="lb-side lb-side-next" data-lb-next aria-label="Next piece">
-    <Icon name="lucide:chevron-right" class="size-6" aria-hidden="true" />
+  <button type="button" class="lb-btn lb-side lb-side-next" data-lb-next aria-label="Next piece">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 3.8C10.4 6.2 13.4 9.4 15.6 11.2C16.4 11.8 17 12 17.4 12.5C15.4 14 12.2 16.8 10.6 18.2C9.8 18.8 9 19.6 8.1 20.4" /></svg>
   </button>
   <p class="lb-hint">
     <span class="lb-hint-desk">Double-click or scroll to zoom. Arrows to browse. Esc to close.</span>
@@ -31,6 +36,8 @@ import { Icon } from 'astro-icon/components'
   .lb {
     position: fixed;
     inset: 0;
+    height: 100vh;
+    height: 100dvh;
     z-index: 60;
     display: flex;
     flex-direction: column;
@@ -43,7 +50,7 @@ import { Icon } from 'astro-icon/components'
   .lb-scrim {
     position: absolute;
     inset: 0;
-    background: hsl(var(--room) / 0.96);
+    background: hsl(var(--room));
     opacity: 0;
   }
   .lb-stage {
@@ -53,7 +60,7 @@ import { Icon } from 'astro-icon/components'
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
-    padding: 4.5rem 1rem 3.5rem;
+    padding: 4.5rem 1rem 4.5rem;
     overflow: hidden;
   }
   .lb-img {
@@ -80,6 +87,11 @@ import { Icon } from 'astro-icon/components'
     margin: 0;
     font-weight: 600;
   }
+  .lb-name {
+    display: inline-block;
+    padding-bottom: 7px;
+    background: var(--scribble) left 100% / 100% 6px no-repeat;
+  }
   .lb-meta {
     margin-left: 0.5rem;
     font-weight: 400;
@@ -87,31 +99,49 @@ import { Icon } from 'astro-icon/components'
   }
   .lb-actions {
     display: flex;
+    align-items: center;
     gap: 0.25rem;
   }
-  .lb-actions button,
-  .lb-side {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
+  /* Drawn controls: bare pen strokes, no boxes */
+  .lb-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-width: 2.75rem;
     height: 2.75rem;
-    border: 1px solid hsl(var(--room-line));
-    border-radius: 0.5rem;
+    padding: 0 0.4rem;
+    border: 0;
     background: transparent;
     color: inherit;
     cursor: pointer;
-    transition: background-color var(--dur-base) var(--ease-out-expo);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 300ms var(--ease-out-expo);
   }
-  .lb-actions button:focus-visible,
-  .lb-side:focus-visible {
-    outline: 2px solid hsl(var(--room-ink));
+  .lb-btn svg {
+    width: 1.6rem;
+    height: 1.6rem;
+    overflow: visible;
+  }
+  .lb-btn path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .lb-btn:focus-visible {
+    outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
   }
   @media (hover: hover) {
-    .lb-actions button:hover,
-    .lb-side:hover {
-      background: hsl(var(--room-line));
+    .lb-btn:hover {
+      transform: rotate(-6deg) scale(1.1);
     }
+  }
+  .lb-btn:active {
+    transform: scale(0.94);
   }
   @media (min-width: 768px) {
     .lb-stage {
@@ -123,7 +153,10 @@ import { Icon } from 'astro-icon/components'
     top: 50%;
     z-index: 2;
     translate: 0 -50%;
-    background: hsl(var(--room) / 0.7);
+  }
+  .lb-side svg {
+    width: 2.2rem;
+    height: 2.2rem;
   }
   .lb-side-prev {
     left: max(0.75rem, 2vw);

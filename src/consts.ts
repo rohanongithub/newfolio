@@ -30,8 +30,9 @@ export const PROFILE = {
   education: 'BTech CSE, JSSATE',
   location: 'Bengaluru, India',
   status: 'Open to projects',
-  resume:
-    'https://drive.google.com/file/d/1QfcVElzDJ-qdOv0ejH5nJWqQ3iS8SwLV/view?usp=sharing',
+  resume: '/resume',
+  resumePdf: '/resume.pdf',
+  resumeFile: "Rohan's_Resume.pdf",
 } as const
 
 export const INTERVIEW_MAILTO = `mailto:${SITE.EMAIL}?subject=${encodeURIComponent(
